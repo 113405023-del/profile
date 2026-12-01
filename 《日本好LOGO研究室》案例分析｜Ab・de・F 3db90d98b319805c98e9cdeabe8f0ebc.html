@@ -1,0 +1,865 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>《日本好LOGO研究室》案例分析｜Ab・de・F</title><meta name="data-notion-page-icon" content="✏️"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%E2%9C%8F%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3db90d98-b319-805c-98e9-cdeabe8f0ebc" class="page sans" data-notion-page-icon="✏️"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="✏️"></span></div><h1 class="page-title" dir="auto">《日本好LOGO研究室》案例分析｜Ab・de・F</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-09-14T23:43">2026年9月14日 下午11:43</time></td></tr></tbody></table></header><div class="page-body"><h2 id="df0f3e14-0659-4a40-9f7d-76ef72a81fbe" class="" dir="auto">一、案例介紹</h2><h3 id="3db90d98-b319-80f7-a891-cbd6d59061b2" class="" dir="auto">案例介紹｜Ab・de・F</h3><ul id="3db90d98-b319-8017-8559-f197253fab98" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>案例名稱：</strong> Ab・de・F（エビデフ）</li></ul><ul id="3db90d98-b319-8020-be59-c9b1b61fb812" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>案例類型：</strong> 餐飲／炸蝦專門店</li></ul><ul id="3db90d98-b319-809e-a7b2-f9b14f4153a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Client（品牌方）：</strong> 株式会社福原 Corporation</li></ul><ul id="3db90d98-b319-8094-9c56-f7a2304b0be5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Design Firm（設計團隊）：</strong> Palette Design</li></ul><ul id="3db90d98-b319-8076-bbec-f21355e6c360" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Art Director / Designer：</strong> 福原奈津子（TUNA&amp;Co.）</li></ul><ul id="3db90d98-b319-8087-bcf2-d5376cbdcf66" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Target（目標客群）：</strong> 炸蝦愛好者及當地人</li></ul><h4 id="3db90d98-b319-80e7-aced-db3807ecadb8" class="" dir="auto">品牌名稱</h4><p id="3db90d98-b319-80df-b421-d9f1546db147" class="" dir="auto">Ab・de・F 日文讀作 エビデフ（Ebidefu），「海老（えび／エビ）」就是日文的「蝦」。</p><p id="3db90d98-b319-80a3-ae51-e4775b3f3a71" class="" dir="auto">外部資料有將「エビデフ」解讀為接近 「海老でフライ」 的文字遊戲，因此品牌名稱本身就能讓人聯想到「炸蝦」。不過這是外部資料的解讀，並非書中頁面明確說明。</p><h4 id="3db90d98-b319-8035-b88d-f23e9fc0d2b4" class="" dir="auto">Logo 設計概念</h4><p id="3db90d98-b319-8034-b97b-e9e4e8e650f2" class="" dir="auto">設計師以大蝦作為主要象徵圖案，並將多個品牌資訊融入其中：</p><ul id="3db90d98-b319-8024-88c2-fd82e23f92c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">🦐 大蝦圖案：直接傳達品牌的蝦料理特色。</li></ul><ul id="3db90d98-b319-8090-aff1-dccc045f6e58" class="bulleted-list" dir="auto"><li style="list-style-type:disc">✨ 炸物酥脆感：書中明確提到將炸物「酥脆口感」融入視覺效果；從造形上可進一步觀察到幾何切面、尖角與俐落邊緣，將「脆」轉換成視覺感受。</li></ul><ul id="3db90d98-b319-805f-af73-f6ccac331964" class="bulleted-list" dir="auto"><li style="list-style-type:disc">F：取自老闆「福原（Fukuhara）」姓氏的第一個字母，將店家身分藏進蝦子的造形中。</li></ul><ul id="3db90d98-b319-8066-9d8f-eaf05f11ecf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">🔴 螯紅色：呼應蝦子的色彩，同時具有醒目的視覺辨識度。</li></ul><ul id="3db90d98-b319-800e-beab-c4d359e94f4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現代藝術感字標：為配合店家的現代式室內裝潢，文字標誌也採用較具現代藝術感的風格。</li></ul><h4 id="3db90d98-b319-800b-be93-d9e3c7458892" class="" dir="auto">Logo 延伸應用</h4><p id="3db90d98-b319-80b0-9b3a-f25eccc022c6" class="" dir="auto">這套識別並不只停留在 Logo 本身，也延伸至：</p><ul id="3db90d98-b319-80fe-b102-c4090e3f5da9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">邀請卡、信紙／信封、玻璃杯、店面招牌等品牌接觸點。</li></ul><p id="3db90d98-b319-801d-8737-e0ba82a2afe7" class="" dir="auto">因此，Ab・de・F 的設計不只是「畫一隻蝦」，而是將產品、炸物口感、老闆身分、品牌色彩與店內風格整合成一套完整的品牌識別。</p><p id="3db90d98-b319-80c2-b293-e41b9d5be13a" class="" dir="auto"><strong>核心概念：</strong> 一隻蝦裡，藏著整個品牌的故事。</p><p id="3db90d98-b319-80b4-aa8f-ce300b57315e" class="" dir="auto">
+</p><hr id="24686434-1963-4819-8c5e-54337f07d764" dir="auto"/><h2 id="a492ff9b-e89e-448c-b117-00036eee36ed" class="" dir="auto">二、AI 對話重點節錄</h2><h3 id="ee031737-db51-4b13-b6ec-75d8c4402bfb" class="" dir="auto">節錄 A｜Ab・de・F 這個名字與「炸蝦」的關聯</h3><p id="3db90d98-b319-8022-aab4-d2a1d32970bf" class="" dir="auto"><strong>我：</strong>「Ab・de・F 這個名字到底是什麼意思？我看到它的時候不太確定要怎麼解讀。」</p><p id="3db90d98-b319-8007-b772-f478976128aa" class="" dir="auto"><strong>AI：</strong>「Ab・de・F 讀作『エビデフ（Ebidefu）』，可以聯想到日文的『海老でフライ』，也就是『用蝦做成炸物／炸蝦』。再加上 Logo 本身就是一隻蝦，文字和圖像其實都在共同建立『炸蝦』的品牌記憶。」</p><p id="3db90d98-b319-8038-a080-de0d215ae417" class="" dir="auto"><strong>討論後理解：</strong></p><p id="3db90d98-b319-8065-9147-f17e180d7cb8" class="" dir="auto">Ab・de・F 不只是看起來特別的英文拼字，而是透過日文讀音與「蝦」的圖像，讓品牌名稱與商品本身產生連結。</p><p id="3db90d98-b319-8049-9300-d7eae11b3eef" class="" dir="auto"><strong>一句總結：</strong></p><p id="3db90d98-b319-8041-97d3-ce2af71a57fa" class="" dir="auto">這個 Logo 有趣的地方在於，品牌名稱和圖像不是各自獨立，而是一起指向「炸蝦」這個核心印象。</p><hr id="deaf332e-60f3-41a7-9a5b-0830c65e5bd3" dir="auto"/><h3 id="3db90d98-b319-809c-8eb0-dc0b254a6f9c" class="" dir="auto">節錄 Ｂ｜Logo 到底怎麼表現「炸物酥脆感」？</h3><p id="3db90d98-b319-8044-8f70-f9998a413468" class="" dir="auto"><strong>我：</strong>「最後我想問，他這個 Logo，哪些地方又顯現出酥炸的口感，炸物酥脆感。因為我一開始看到這只蝦的時候，就只覺得它就是一隻煮熟的紅色蝦子。」</p><p id="3db90d98-b319-80de-b364-ea6d96f6aa55" class="" dir="auto"><strong>AI：</strong>「你第一眼只覺得它是一隻紅色的蝦，其實是很合理的。因為如果把 Logo 單獨拿出來看，它最直接傳達的確實是『蝦』，而不是『炸蝦』。」</p><p id="3db90d98-b319-80b3-9e11-c5b5b72d960e" class="" dir="auto">「書中明確提到設計融合了『炸物酥脆口感的視覺效果』。進一步從造形來看，蝦子的身體不是用圓滑、柔軟的線條呈現，而是拆成許多俐落、尖銳的幾何切面。這些有稜角、比較硬的造形，可以讓人聯想到炸物酥脆、乾爽的質感。」</p><p id="3db90d98-b319-8046-9cc5-d30f0fbe56a4" class="" dir="auto">「它不是直接把『麵衣』畫出來，而是用造形去暗示口感。」</p><p id="3db90d98-b319-80d8-87aa-f7248ffc83d0" class="" dir="auto"><strong>討論後理解：</strong></p><p id="3db90d98-b319-8033-8b41-e1b208b6711f" class="" dir="auto">「酥脆」並不是透過畫出麵包粉、油泡或麵衣來表現，而是藏在蝦子的造形裡。這也讓我發現，設計說明中的「炸物酥脆感」並不一定會是第一眼就能辨識的元素，而是需要進一步觀察造形才能理解。</p><p id="3db90d98-b319-8046-b03a-f69ca47a46bf" class="" dir="auto"><strong>一句總結：</strong></p><p id="3db90d98-b319-80f1-88f9-e2857ebc7cbf" class="" dir="auto">這個 Logo 沒有直接畫出炸蝦的麵衣，而是利用俐落、有稜角的幾何造形，把「酥脆」轉化成視覺語言。</p><hr id="7e1faa7a-8d20-4d63-9b1d-285a42a49853" dir="auto"/><h2 id="3db90d98-b319-8023-a7f1-d3bfe88f1e48" class="" dir="auto">三、AI 對話連結</h2><blockquote id="3db90d98-b319-80e8-bf29-dcb9d2b51fde" class="" dir="auto"><a href="https://chatgpt.com/share/6aa81d55-7b78-83ee-9a9e-eb702cb5f5b1">https://chatgpt.com/share/6aa81d55-7b78-83ee-9a9e-eb702cb5f5b1</a></blockquote><hr id="3db90d98-b319-80dc-998f-d79122fe9088" dir="auto"/><h2 id="6157e507-4711-4051-bd87-619d33f99de9" class="" dir="auto">四、生成圖卡</h2><figure id="3db90d98-b319-80b0-b171-c17b88e3f9d0" class="image" data-notion-image="S__19382274.png" dir="ltr"><a href="S__19382274.png"><img style="width:584.7875366210938px" src="S__19382274.png"/></a></figure><p id="e4ce4c85-d169-4990-84a2-5b47e4d15066" class="" dir="auto">（以下為圖卡內容整理，供圖卡與報告文字對照）</p><h3 id="03d48ea1-91a1-491d-b3a4-d2c202bee0a8" class="" dir="auto">圖卡標題</h3><blockquote id="9aba69bf-0aed-4cff-a873-25426dfda4af" class="" dir="auto"><strong>《日本好LOGO研究室》— 案例分析</strong></blockquote><blockquote id="39c4b04d-4c29-4e0d-bbc0-22625f9cd1fc" class="" dir="auto"><strong>Ab・de・F</strong></blockquote><p id="1e08d3f9-0ccd-4279-8a9a-3a16845cbd41" class="" dir="auto">副標：</p><blockquote id="fc396bd7-5483-4c12-88ac-cbb407a25dc3" class="" dir="auto"><strong>「一個藏在蝦裡的品牌，從名字到視覺，都是同一個故事。」</strong></blockquote><h3 id="6a66e298-7438-4eaf-ac33-7f687696c778" class="" dir="auto">圖卡區塊 1｜Logo 不是只畫得好看，而是傳達品牌身分</h3><ul id="3ebfa633-4ce4-40be-905a-7209afb12b8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大蝦 → 直接傳達蝦料理</li></ul><ul id="b2240ed9-1e57-4124-ba9e-bab8c06768d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">炸物酥脆感 → 透過幾何切面、尖銳造形表現</li></ul><ul id="331d133a-443f-47f8-81de-0bcd956862b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">F → 老闆福原姓氏首字母</li></ul><ul id="4cf4c1d9-8e2e-41c0-8b76-672f641ac15d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">螯紅色 → 呼應蝦子、提高辨識度</li></ul><p id="1f60bbeb-0c34-4023-a1ed-10c840583893" class="" dir="auto">核心句：</p><blockquote id="a69af20d-c874-4fe2-907a-abc9f9c7e8fd" class="" dir="auto"><strong>不是一隻「漂亮的蝦」，而是把品牌個性藏進一隻蝦裡。</strong></blockquote><h3 id="1d0c1fec-1de3-4878-a6cb-cd5206b2123e" class="" dir="auto">圖卡區塊 2｜文字與圖像共同建立品牌記憶</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="c21e47dc-160c-4b9b-af15-709db6c7dd7d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Ab・de・F
+    ↓
+エビデフ
+    ↓
+「海老でフライ」的外部文字遊戲解讀
+    ↓
+炸蝦</code></pre><p id="e4e114b7-334f-499e-9e51-b9797b71c33d" class="" dir="auto">旁邊強調：</p><blockquote id="03974781-f22f-4343-8373-49f2ef8f7bff" class="" dir="auto"><strong>名稱 × Logo 的雙重語言</strong></blockquote><ul id="0f4cbc8f-ec34-4399-b517-02323c035908" class="bulleted-list" dir="auto"><li style="list-style-type:disc">名稱用語音／文字遊戲指向產品</li></ul><ul id="955d4d01-b8a3-4321-a6ed-402abbc7184f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 用圖像直接呈現大蝦</li></ul><ul id="a82da244-4298-4b32-bbff-4085856e1e00" class="bulleted-list" dir="auto"><li style="list-style-type:disc">兩者共同指向「炸蝦」核心意象</li></ul><h3 id="8d178bd0-e0f3-4fac-96c0-c087b598f721" class="" dir="auto">圖卡區塊 3｜透過造形與色彩呈現產品意象與品牌風格</h3><ul id="75acd8c7-9002-48c4-a1e2-ca8ecacabb9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">造形：幾何切面 × 俐落感 → 可進一步理解為炸物「酥脆」的視覺轉譯。</li></ul><ul id="f1ead8e8-0014-4e16-a97b-162d88d62f71" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩：螯紅色 → 呼應蝦子，也提高視覺辨識度。</li></ul><ul id="42a8e50b-f143-47e2-a7f5-463414cf37e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字標：現代藝術感 → 配合店家的現代式室內裝潢。</li></ul><h3 id="a592fdc0-f264-4c62-ad81-4fcf8c062d77" class="" dir="auto">圖卡區塊 4｜從 Logo 到完整品牌識別</h3><ul id="ae8a2ba9-1351-432d-8721-9f50f5809a35" class="bulleted-list" dir="auto"><li style="list-style-type:disc">邀請函／紙品</li></ul><ul id="8fef478c-b276-4607-9116-1544f6d5ad9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">玻璃杯</li></ul><ul id="8b7772ac-7172-45a5-afef-d65e338386ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店面招牌</li></ul><ul id="416b0554-747d-49ae-b9f4-9cfe0dbb57ba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他品牌物件</li></ul><p id="2e258cc4-d08a-4a26-bae0-501fc2658cb3" class="" dir="auto">核心概念：</p><blockquote id="0433a27b-bbb4-46be-892e-c638d16cb8c4" class="" dir="auto"><strong>Same Logo, Different Touchpoints</strong></blockquote><blockquote id="0bdf1917-526d-4f6e-b49b-b02f0dd8d882" class="" dir="auto">同一個 Logo，進入不同的品牌接觸場景。</blockquote><hr id="32bb3cd4-7484-4411-acce-fd2b4a428701" dir="auto"/><h2 id="3db90d98-b319-80a4-ac48-ce0df5f1c2e0" class="" dir="auto">五、心得</h2><p id="3db90d98-b319-80a9-b805-e707b3e39595" class="" dir="auto">　　我一開始選 Ab・de・F 這個案例的時候，其實沒有想太多，就只是在第一眼看到 Logo 「一隻紅色的蝦」覺得很有趣。仔細看了書中的案例分析，雖然有提到它融入了炸物酥脆的口感，但我自己卻沒有很直接地感覺到，所以在和 AI 討論時，我就特別問了這一點：「到底哪裡看得出來酥脆？」我覺得這個過程滿有趣的，因為 AI 並沒有直接把我的想法否定掉，而是先告訴我，我第一眼只看到「蝦」其實很合理，再陪我拆解 Logo 的造形。</p><p id="3db90d98-b319-80f0-9129-d9dbd45df1e2" class="" dir="auto">　　討論之後，我才開始注意到蝦子的身體其實不是用很圓滑、自然的線條去畫，而是有很多俐落、尖銳的幾何切面。AI 提到這些比較硬、有稜角的造形，可以被理解成把炸物「酥脆」的口感轉換成視覺語言。這讓我發現，設計不一定要直接把麵衣、麵包粉畫出來，才能讓人感受到炸物。有時候「口感」也可以透過形狀去暗示。不過我也發現，如果沒有先知道這個設計概念，我自己可能還是很難第一眼聯想到炸蝦，所以 AI 的分析也讓我開始思考「設計者想傳達的意思」和「觀眾實際接收到的意思」不一定完全一樣。</p><p id="3db90d98-b319-8027-81a3-c599bda4f0be" class="" dir="auto">　　後來我們又討論到 Logo 裡面的 F、螯紅色，以及現代感的字標，我才發現原本看起來很簡單的一隻蝦，其實藏了很多品牌資訊。F 來自老闆的姓氏，紅色呼應蝦子的特徵，文字造形又配合店裡的現代風格。綜合來說，雖然這些東西拆開來看好像都很細碎，但放在一起就會變成完整的品牌故事。</p><p id="3db90d98-b319-8062-8f6d-ff535e89fdc6" class="" dir="auto">　　這次和 AI 討論讓我最大的收穫，是以前看到 Logo 時，我比較容易停在「好不好看」或「像什麼」，但這次我開始去認真思考和提問：「為什麼設計師要這樣做？」並且 AI 給我的不只是答案，也讓我重新回頭看原本的圖片，去驗證它說的內容是否是真實的？符合作者想傳達的理念嗎？換作是自己也能看到細節並理解嗎？因此有了這些思考後，我才確實透過與AI討論，一起學習了這個案例。</p><hr id="ef729f63-4a3b-4dda-aef8-93c18d031b4d" dir="auto"/><h2 id="0f39fd0b-34f8-4402-995b-fa7c8690689d" class="" dir="auto">六、這個案例的完整「設計邏輯圖」</h2><pre id="6ace9238-c633-4d82-b79e-7a5057327faf" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">【Target】
+炸蝦愛好者＋當地人
+        ↓
+【產品】
+大蝦／炸蝦
+        ↓
+【品牌名稱】
+Ab・de・F
+エビデフ
+        ↓
+【文字聯想】
+外部資料解讀：
+「海老でフライ」
+        ↓
+【Logo】
+大蝦圖案
+＋
+酥脆感的視覺效果
+＋
+F（福原）
+＋
+螯紅色
+        ↓
+【品牌風格】
+現代藝術感字標
+＋
+現代式店內空間
+        ↓
+【品牌延伸】
+邀請卡
+信紙／信封
+玻璃杯
+店面招牌
+其他品牌物件
+        ↓
+【最終效果】
+產品意象
+＋
+口感暗示
+＋
+店家故事
+＋
+品牌風格
+＋
+一致的品牌識別</code></pre><hr id="47aee297-9eef-4ca4-988d-ea16c8cfabb2" dir="auto"/><h2 id="4ffaad76-e808-443d-aaae-028dc5195fb5" class="" dir="auto">七、資料可信度備註</h2><h3 id="fe64659c-44c8-4081-909b-32a22526fa62" class="" dir="auto">A. 書中直接確認</h3><p id="065664ed-0127-4432-a79a-dce9ebc55cd0" class="" dir="auto">本案例頁面可直接確認：</p><ul id="d95259be-3d70-4348-91d1-24a22b6ab463" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ab・de・F</li></ul><ul id="56679b09-872d-4471-a18a-87660135570c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大蝦圖案</li></ul><ul id="a97037b0-f5bd-4e07-b4a9-95b5168ad945" class="bulleted-list" dir="auto"><li style="list-style-type:disc">炸物酥脆口感的視覺效果</li></ul><ul id="3b7b740a-ddc9-405e-9e40-42760705ba08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">福原姓氏首字母 F</li></ul><ul id="20a61bbf-74b0-4a2c-a1bc-eba50554b074" class="bulleted-list" dir="auto"><li style="list-style-type:disc">螯紅色</li></ul><ul id="a8195611-8c6e-4b57-9a82-5d771d911be7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現代式室內裝潢</li></ul><ul id="1e117c22-4fd8-42ed-b0c0-cd3a9dc6bad6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現代藝術感字標</li></ul><ul id="748d6078-fa74-46b7-b9af-e5bd5ac59802" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Target：炸蝦愛好者及當地人</li></ul><ul id="574f51bf-a062-4f66-b4e1-7151e17928e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Client／Design Firm／Art Director-Designer</li></ul><ul id="9ccbd109-a0dd-4e89-9c81-96c14e86a680" class="bulleted-list" dir="auto"><li style="list-style-type:disc">邀請卡、紙品、玻璃杯、店面招牌等應用</li></ul><h3 id="ea064814-cc83-407b-9425-b359c8518cfa" class="" dir="auto">B. 外部資料確認</h3><p id="2aece473-4f36-4aee-a954-0e2533f8c084" class="" dir="auto">本次查找的外部資料可補充：</p><ul id="298838d1-3764-48a6-9b2f-af588ae2b3e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ab・de・F 的日文讀音為 エビデフ</li></ul><ul id="341bb545-fcc9-460e-95b9-d095fa60f8a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌與炸蝦料理相關</li></ul><ul id="27122b5a-f19a-4ef9-adbe-b7052a06d197" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「海老でフライ」是外部資料對名稱的文字遊戲解讀</li></ul><ul id="d4f88d20-ae77-4ac6-9d8e-5f38c0db4c21" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店家空間與現代風格相關的背景</li></ul><h3 id="f352d30c-2052-423e-85e8-4728becce759" class="" dir="auto">C. AI 分析（不應冒充書中原文）</h3><p id="9e995ac3-77d7-4017-9f05-fc64a23b9672" class="" dir="auto">以下是本次 AI 根據 Logo 視覺所做的分析：</p><ul id="896e1053-7d0f-4920-a760-cfba9be10014" class="bulleted-list" dir="auto"><li style="list-style-type:disc">幾何切面／尖角 → 可以理解為酥脆感</li></ul><ul id="0e737345-1be1-484e-811a-299dee584b51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 第一眼更容易被理解成「紅色蝦子」</li></ul><ul id="6a1cce46-10fe-4dda-b0db-1661b7681780" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「蝦」比「炸」更直接</li></ul><ul id="cc82029a-570d-4049-9083-ccdb6a5a3b22" class="bulleted-list" dir="auto"><li style="list-style-type:disc">酥脆感屬於比較隱性的訊息</li></ul><ul id="2b7555f7-521c-4244-a13f-f4ba843a4dde" class="bulleted-list" dir="auto"><li style="list-style-type:disc">F 把品牌人物身分藏進產品圖像</li></ul><ul id="17ec2e17-1003-452f-9042-b48da728be2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">名稱與圖像共同建立品牌記憶</li></ul><ul id="cb739bf5-ec6e-4a1a-8787-0fbefd8668d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo 從產品符號延伸成完整品牌識別</li></ul></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
