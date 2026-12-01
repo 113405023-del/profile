@@ -1,0 +1,873 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>台灣手搖飲討論__清心福全</title><meta name="data-notion-page-icon" content="✏️"/><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%E2%9C%8F%EF%B8%8F%3C%2Ftext%3E%3C%2Fsvg%3E"/><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e290d98-b319-805e-a8e3-f072b918b634" class="page sans" data-notion-page-icon="✏️"><header><div class="page-header-icon undefined"><span class="icon" data-emoji="✏️"></span></div><h1 class="page-title" dir="auto">台灣手搖飲討論__清心福全</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-09-21T16:00">2026年9月21日 下午4:00</time></td></tr></tbody></table></header><div class="page-body"><h2 id="3e290d98-b319-80c9-93d9-fa5157a72180" class="block-color-yellow_background" data-notion-highlight="yellow_background" dir="auto">一、案例介紹</h2><h3 id="3e290d98-b319-8076-8b71-c3d78868db4c" class="block-color-blue" data-notion-highlight="blue" dir="auto">一、品牌基本資料</h3><h3 id="3e290d98-b319-806e-b528-e37958072b88" class="" dir="auto">1. 品牌起源</h3><ul id="3e290d98-b319-8065-8be3-cb4289ebb1ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>創立時間：</strong> 1987 年 3 月 8 日</li></ul><ul id="3e290d98-b319-80cf-a173-f0f8e66d4168" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>發源地：</strong> 台南</li></ul><ul id="3e290d98-b319-802b-9179-ef8d2e20d98c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>最初店名：</strong>「清心冷飲站」</li></ul><ul id="3e290d98-b319-8060-b153-dfc61e116d71" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>創辦人：</strong> 趙福全</li></ul><ul id="3e290d98-b319-802e-b970-c842e09a2de8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Slogan/企業精神：</strong>誠信、用心、創新、惜福</li></ul><ul id="3e290d98-b319-806d-b1ad-d587b661acad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">最初是一間不到 3 坪、沒有座位的外帶冷飲小店。</li></ul><ul id="3e290d98-b319-80c5-85f9-f745b8e3dbcb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">店內最早的設備非常簡單，主要就是茶桶、冰箱、糖、杯子等。</li></ul><ul id="3e290d98-b319-8002-9eea-ff3dd468e50c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">「冷飲站」中的「站」，一方面是因為客人站著購買、飲用，另一方面也帶有「讚」的諧音。</li></ul><p id="3e290d98-b319-806a-885d-f911e262e530" class="" dir="auto">清心最初並不是以現在常見的珍珠奶茶或大量加料飲品為主，而是以<strong>茶飲、冰飲</strong>作為核心。茶飲受到消費者歡迎，也成為後來品牌發展的重要基礎。</p><hr id="3e290d98-b319-806b-9fa7-dad9e363d68e" dir="auto"/><h3 id="3e290d98-b319-805d-a171-e6bb10c686df" class="block-color-blue" data-notion-highlight="blue" dir="auto">二、清心最初賣什麼？</h3><h3 id="3e290d98-b319-8073-a19e-e6319e9f1233" class="" dir="auto">1. 早期主打：泡沫茶飲</h3><p id="3e290d98-b319-8091-a192-c663d78b114d" class="" dir="auto">1987 年創業初期，清心主要販售冷飲與冰品，其中<strong>茶飲最受歡迎</strong>。</p><p id="3e290d98-b319-8020-acc9-f6f2d0a161c5" class="" dir="auto">當時主要的茶飲被稱為：</p><ul id="3e290d98-b319-80ad-a12f-c08aa40f381e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">泡沫綠茶</li></ul><ul id="3e290d98-b319-80c3-aef8-d38a13dc231c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">泡沫紅茶</li></ul><p id="3e290d98-b319-80b3-a34c-c8800df21fb9" class="" dir="auto">製作方式是將茶葉煮成濃縮茶汁，再加入乾淨的冰塊與糖水，在櫃檯現場調製。</p><p id="3e290d98-b319-8052-9214-cdbb12d0ae42" class="" dir="auto">清心官方資料也提到，創辦人趙福全在創業初期曾嘗試不同茶葉比例與沖泡方式，希望找到符合台南人口味的茶飲。</p><hr id="3e290d98-b319-80e9-8b6c-da7c085f460e" dir="auto"/><h3 id="3e290d98-b319-807e-9a03-c48c1d55e7ed" class="" dir="auto">2. 1988 年：烏龍綠茶</h3><p id="3e290d98-b319-80dc-82f4-e2e3d21f40f3" class="" dir="auto">1988 年 6 月，清心推出「<strong>烏龍綠茶</strong>」。</p><p id="3e290d98-b319-80b8-8b14-c7ae55c3350c" class="" dir="auto">這款飲料很快受到市場接受，也成為清心早期非常重要的產品。</p><p id="3e290d98-b319-80a8-9cdf-e4a31c4333e6" class="" dir="auto">因此如果要分析：</p><blockquote id="3e290d98-b319-806f-9826-f4483627d1ea" class="" dir="auto">「到底是哪一杯飲料讓清心開始變大？」</blockquote><p id="3e290d98-b319-8011-9a0f-f0b95baca036" class="" dir="auto">不適合簡化成「某一杯飲料突然讓品牌爆紅」。</p><p id="3e290d98-b319-807d-8851-f57c1c06d3db" class="" dir="auto">比較準確的發展脈絡是：</p><p id="3e290d98-b319-8042-8e59-cbb5a9141075" class="block-color-orange" data-notion-highlight="orange" dir="auto"><strong>泡沫茶飲建立品牌基礎→ 烏龍綠茶建立產品特色→ 消費者口碑累積→ 1991 年開始加盟→ 品牌規模逐漸擴大</strong></p><p id="3e290d98-b319-8060-9c21-da31f0742d27" class="" dir="auto">所以可以將它概括成：</p><blockquote id="3e290d98-b319-8021-bf47-f654d46f3a7f" class="" dir="auto"><strong>泡沫茶飲建立基礎，烏龍綠茶建立差異化，而加盟制度真正讓品牌開始規模化。</strong></blockquote><hr id="3e290d98-b319-80b7-a25a-d23ba2c2e843" dir="auto"/><h3 id="3e290d98-b319-8075-bb62-ee392fd42cce" class="block-color-blue" data-notion-highlight="blue" dir="auto">三、清心為什麼能從台南小店變成全台連鎖？</h3><h3 id="3e290d98-b319-8059-bdbf-cb4b73ee5314" class="" dir="auto">1. 1991 年開始加盟</h3><p id="3e290d98-b319-8074-b913-f8765e572edd" class="" dir="auto">1991 年，清心在高雄湖內出現第一家加盟店。</p><p id="3e290d98-b319-80c6-9fd9-d9bf194cda35" class="" dir="auto">最初清心對加盟相當保守，每年大約只增加 3 家加盟店，主要原因是希望維持茶飲品質。</p><p id="3e290d98-b319-8088-a26e-d27b74e0b271" class="" dir="auto">後來因為市場上開始出現使用「清心」名稱的模仿店，品牌才開始加速加盟與拓展，逐漸建立全台的連鎖網絡。</p><p id="3e290d98-b319-801d-b29d-dc5f74c129ce" class="" dir="auto">到 2015 年，清心已經擁有超過 900 家加盟店。</p><p id="3e290d98-b319-80ef-8aea-df0ac52d7d51" class="" dir="auto">因此清心的擴張並不是單靠「某一杯飲料」，而是：</p><blockquote id="3e290d98-b319-80d7-9743-ca3850514249" class="" dir="auto"><strong>產品 → 口碑 → 加盟 → 標準化 → 全台擴張</strong></blockquote><hr id="3e290d98-b319-8059-9bd0-d809f3ae09c0" dir="auto"/><h3 id="3e290d98-b319-8000-9daa-e58e0f888b2a" class="block-color-blue" data-notion-highlight="blue" dir="auto">四、隱藏版飲料：清心年輕化的重要案例</h3><h3 id="3e290d98-b319-806f-96f6-ed2e5e1d1d92" class="" dir="auto">1. 隱藏版為什麼會出現？</h3><p id="3e290d98-b319-8015-a717-f8248cf242e2" class="" dir="auto">清心很早就具有「<strong>飲品客製化</strong>」的特色。</p><p id="3e290d98-b319-8011-a6e5-d2288fcf3469" class="" dir="auto">消費者可以自行調整：</p><ul id="3e290d98-b319-80f6-97d0-d59268a9a89d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">糖量</li></ul><ul id="3e290d98-b319-8067-892b-e216694033b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">冰量</li></ul><ul id="3e290d98-b319-806c-b566-d38ef5b565ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶飲基底</li></ul><ul id="3e290d98-b319-809c-b217-c1ea9ec1e778" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鮮奶</li></ul><ul id="3e290d98-b319-80fe-830f-c4947530fc57" class="bulleted-list" dir="auto"><li style="list-style-type:disc">珍珠</li></ul><ul id="3e290d98-b319-800a-8ac4-cf0ad595dfa4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">椰果</li></ul><ul id="3e290d98-b319-80e1-b2c7-e1e2d020cb1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">仙草凍</li></ul><ul id="3e290d98-b319-80d1-b441-eca6e97a0ff6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他配料</li></ul><p id="3e290d98-b319-80f2-a47a-fb4cab077649" class="" dir="auto">所以「自己配飲料」其實不是 2016 年才出現，而是清心一直存在的消費文化。</p><hr id="3e290d98-b319-8071-acc2-c597fb875d80" dir="auto"/><h3 id="3e290d98-b319-8057-86d3-cc96e25daed9" class="" dir="auto">2. 2016 年隱藏版爆紅</h3><p id="3e290d98-b319-80d6-ae13-da78172febc9" class="" dir="auto">2016 年底，一款原本沒有正式出現在一般菜單上的特殊搭配開始在網路上流行。</p><p id="3e290d98-b319-8027-b92f-c4ead695cb99" class="" dir="auto">其中受到大量討論的是：</p><blockquote id="3e290d98-b319-8006-a678-f2d6558ed979" class="" dir="auto"><strong>蜂蜜普洱鮮奶茶＋珍珠</strong></blockquote><p id="3e290d98-b319-80a0-966b-e3a226340b12" class="" dir="auto">這杯飲料後來因為特殊的<strong>茶與鮮奶漸層效果</strong>而受到年輕消費者注意。</p><p id="3e290d98-b319-80aa-b75e-c997649d5247" class="" dir="auto">它的特色不只是「可以自己配」，而是同時具有：</p><h3 id="3e290d98-b319-80bc-a668-f88e5a3d1f97" class="" dir="auto">好喝</h3><p id="3e290d98-b319-8044-9e74-fc0c501f7843" class="" dir="auto">不同茶、鮮奶、蜂蜜與配料形成不同層次。</p><h3 id="3e290d98-b319-80ed-8bfe-d7ab73e757aa" class="" dir="auto">好看</h3><p id="3e290d98-b319-80b3-b0ad-e2ceee0945b2" class="" dir="auto">茶與鮮奶形成漸層，具有視覺吸引力。</p><h3 id="3e290d98-b319-80a4-9b81-fc3e95a9922e" class="" dir="auto">好玩</h3><p id="3e290d98-b319-800f-bea9-cc30a89755a1" class="" dir="auto">它不是正式菜單上的普通飲料，而是「知道這個喝法的人才知道」。</p><h3 id="3e290d98-b319-8011-8b48-c22cdcd6e28a" class="" dir="auto">好分享</h3><p id="3e290d98-b319-80c5-8b14-e91017e8329b" class="" dir="auto">漸層飲料非常適合拍照，再透過 Dcard、Facebook 等社群分享。</p><p id="3e290d98-b319-8065-8dd4-e67c41cce29e" class="" dir="auto">因此它形成了：</p><blockquote id="3e290d98-b319-80bc-89a9-ec259184492e" class="block-color-orange" data-notion-highlight="orange" dir="auto"><strong>客製化 → 發現特殊配方 → 網路分享 → 形成話題</strong></blockquote><p id="3e290d98-b319-80dc-b8f0-cb1db7343faa" class="" dir="auto">的循環。</p><hr id="3e290d98-b319-80c1-b4f8-f7c914d93cb4" dir="auto"/><h3 id="3e290d98-b319-8042-b692-daef43dc9b09" class="" dir="auto">3. 清心如何回應隱藏版熱潮？</h3><p id="3e290d98-b319-80fd-abe5-d3fe4115d18b" class="" dir="auto">很有意思的是，清心並沒有把「隱藏版」視為非官方產品而忽略。</p><p id="3e290d98-b319-80e1-8819-e86dcf2e78f2" class="" dir="auto">品牌觀察到消費者正在討論這些特殊配法後，開始研究這些飲品，並將相關製作方式推廣到加盟店。</p><p id="3e290d98-b319-80b2-8ed8-c0745c2d8b9c" class="" dir="auto">因此原本：</p><blockquote id="3e290d98-b319-80c5-9a26-ca11cd3f7d2a" class="" dir="auto">消費者自己發明的喝法</blockquote><p id="3e290d98-b319-8024-bdcc-ec6dfde74ad2" class="" dir="auto">最後變成：</p><blockquote id="3e290d98-b319-80bb-8415-cda08114d135" class="" dir="auto">品牌正式承認並供應的商品。</blockquote><hr id="3e290d98-b319-80b3-8c7d-ff1916fe8ccf" dir="auto"/><h3 id="3e290d98-b319-804d-bc31-cce0f77314e1" class="" dir="auto">4. 隱藏版對品牌的意義</h3><p id="3e290d98-b319-8075-bafe-f0e16d44e723" class="" dir="auto">所以「隱藏版」真正有趣的地方，不只是它好不好喝，而是它代表清心開始從：</p><blockquote id="3e290d98-b319-8051-857d-c0fb72c56286" class="" dir="auto"><strong>品牌單方面提供產品</strong></blockquote><p id="3e290d98-b319-8083-98a8-d43e730b1351" class="" dir="auto">轉變成：</p><blockquote id="3e290d98-b319-8093-b8b4-c915ec509bcc" class="" dir="auto"><strong>品牌觀察消費者 → 消費者參與創造 → 品牌再把創意放大</strong></blockquote><p id="3e290d98-b319-8095-9de8-fb5b034b92a2" class="" dir="auto">可以把它理解成一種：</p><blockquote id="3e290d98-b319-80e2-be6a-fcf246217744" class="block-color-orange" data-notion-highlight="orange" dir="auto"><strong>消費者共創（Consumer Co-creation）</strong></blockquote><p id="3e290d98-b319-807f-93f0-ed4c8ebbd7b1" class="" dir="auto">這也是清心後來年輕化、社群化行銷的重要轉折。</p><hr id="3e290d98-b319-80c5-b2c6-f478d1972756" dir="auto"/><h3 id="3e290d98-b319-803c-8655-cc7622fa0042" class="" dir="auto">五、清心福全的品牌轉型</h3><h3 id="3e290d98-b319-8076-99be-f78b7c2c9232" class="" dir="auto">1. 為什麼需要轉型？</h3><p id="3e290d98-b319-80aa-a0ef-c5b436f2007c" class="" dir="auto">清心原本具有很強的傳統品牌印象：</p><ul id="3e290d98-b319-80df-b0d9-fee89e86f07c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">綠色</li></ul><ul id="3e290d98-b319-80b1-865d-e5f4829bc302" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白鐵吧檯</li></ul><ul id="3e290d98-b319-80b2-b478-e169c18909b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">微笑紅心</li></ul><ul id="3e290d98-b319-80ba-b227-f65182e4d97d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傳統手搖飲店</li></ul><ul id="3e290d98-b319-80cd-97c5-df6453f0b826" class="bulleted-list" dir="auto"><li style="list-style-type:disc">在地、親民<figure id="3e290d98-b319-80a0-9692-fa46c0fd739c" class="image" data-notion-image="1B626KkZwhDEQuzC9hEPpUhldUwuMws0lGaKqEgcVdUrIPjqVrK0X1dlFiGGfOsYfsNGsDCH4E6553wqWSzLaHlkrzmZQqpdF1nmLdE9ee-3yFHyvjkRi_cY3DVuAeme-jG_h8yEmFqkfs2inIFId7Nk9AQtj57iRxEQhbhlT13faZ2yhenzfPt3_ApDMLmE.png" dir="ltr"><a href="1B626KkZwhDEQuzC9hEPpUhldUwuMws0lGaKqEgcVdUrIPjqVrK0X1dlFiGGfOsYfsNGsDCH4E6553wqWSzLaHlkrzmZQqpdF1nmLdE9ee-3yFHyvjkRi_cY3DVuAeme-jG_h8yEmFqkfs2inIFId7Nk9AQtj57iRxEQhbhlT13faZ2yhenzfPt3_ApDMLmE.png"><img style="width:666px" src="1B626KkZwhDEQuzC9hEPpUhldUwuMws0lGaKqEgcVdUrIPjqVrK0X1dlFiGGfOsYfsNGsDCH4E6553wqWSzLaHlkrzmZQqpdF1nmLdE9ee-3yFHyvjkRi_cY3DVuAeme-jG_h8yEmFqkfs2inIFId7Nk9AQtj57iRxEQhbhlT13faZ2yhenzfPt3_ApDMLmE.png"/></a></figure></li></ul><p id="3e290d98-b319-802e-b102-cb98c4d054ab" class="" dir="auto">但到了第二代接班前後，品牌開始面臨：</p><ul id="3e290d98-b319-80f4-be3f-d081e0517934" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌形象老化</li></ul><ul id="3e290d98-b319-801b-995a-f4e239a48bfc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">年輕消費者的喜好改變</li></ul><ul id="3e290d98-b319-8046-9c26-eb34f1f5dbad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">市場競爭增加</li></ul><ul id="3e290d98-b319-808a-9c4b-f92cb2d9a01c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手搖飲品牌大量增加</li></ul><p id="3e290d98-b319-80ef-8a9c-fcf5a3840892" class="" dir="auto">因此第二代開始進行品牌年輕化與視覺轉型。</p><p id="3e290d98-b319-802f-aa41-cab19f2341ed" class="" dir="auto">2016 年，清心進行大規模 Logo 更新；2017 年趙啟宏、趙啟成等第二代正式接手品牌經營。</p><hr id="3e290d98-b319-80d5-945c-d7ee5d8e0bcf" dir="auto"/><h3 id="3e290d98-b319-80b7-bc3b-cb866f49c688" class="block-color-blue" data-notion-highlight="blue" dir="auto">六、Logo 的核心元素</h3><h3 id="3e290d98-b319-8004-8ed1-ff1cb9d34e25" class="" dir="auto">1. ❤️ 微笑紅心</h3><p id="3e290d98-b319-8006-906a-cdc11002be6c" class="" dir="auto">這是清心 Logo 最重要的品牌識別之一。</p><p id="3e290d98-b319-8094-b7f4-e713b721deb7" class="" dir="auto">「微笑紅心」長期存在於清心的品牌視覺中，象徵：</p><ul id="3e290d98-b319-805d-9134-cb8240697918" class="bulleted-list" dir="auto"><li style="list-style-type:disc">用心</li></ul><ul id="3e290d98-b319-80ed-ab90-d0575c4236cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">誠信</li></ul><ul id="3e290d98-b319-80ad-bee1-cbeef99d7064" class="bulleted-list" dir="auto"><li style="list-style-type:disc">熱情</li></ul><ul id="3e290d98-b319-800c-9a39-e062fbc61562" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喜悅</li></ul><ul id="3e290d98-b319-801c-b311-d9b0bd63048d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">滿意</li></ul><p id="3e290d98-b319-80af-ad27-dda090d61aa2" class="" dir="auto">它也是清心後來品牌角色與相關視覺延伸的重要來源。</p><p id="3e290d98-b319-806f-b17d-f0edc72d99a4" class="" dir="auto">因此如果要做「清心風格」的設計，即使不完整使用 Logo：</p><blockquote id="3e290d98-b319-80af-8f0f-c4c58c92bf9e" class="" dir="auto"><strong>紅色微笑心形</strong></blockquote><p id="3e290d98-b319-8022-b567-e1bfeb65329b" class="" dir="auto">本身就具有很高的品牌辨識度。</p><hr id="3e290d98-b319-8035-a674-ed707125614a" dir="auto"/><h3 id="3e290d98-b319-8075-9e96-e4b20712c497" class="block-color-blue" data-notion-highlight="blue" dir="auto">七、Logo 的第二個核心：綠色</h3><p id="3e290d98-b319-8064-9f34-c0948d8f5cdb" class="" dir="auto">清心長期使用：</p><blockquote id="3e290d98-b319-80fd-824b-df8efad785df" class="block-color-orange" data-notion-highlight="orange" dir="auto"><strong>綠色＋微笑紅心</strong></blockquote><p id="3e290d98-b319-800e-b290-c9fd7720b8d7" class="" dir="auto">作為主要品牌識別。</p><p id="3e290d98-b319-80c0-a6b0-dc7dad6dcf89" class="" dir="auto">綠色讓人容易聯想到：</p><ul id="3e290d98-b319-8073-855f-e8b4625da858" class="bulleted-list" dir="auto"><li style="list-style-type:disc">茶葉</li></ul><ul id="3e290d98-b319-804e-a5d0-ddd0449c6e8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然</li></ul><ul id="3e290d98-b319-80f4-bd7b-e82fe150264f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清新</li></ul><ul id="3e290d98-b319-805b-b170-cea313514357" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日常</li></ul><ul id="3e290d98-b319-80cf-82ee-f878c6dac4d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">穩定</li></ul><ul id="3e290d98-b319-8038-a22a-ce6c575cad7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">親切</li></ul><p id="3e290d98-b319-8086-87d1-f9279943fdfe" class="" dir="auto">而且「綠色」本身已經累積非常強的品牌記憶。</p><p id="3e290d98-b319-80e7-b3fa-f9da28a2463c" class="" dir="auto">因此可以理解成：</p><blockquote id="3e290d98-b319-80e7-992a-d23bad084bcb" class="" dir="auto"><strong>綠色建立品牌環境，紅心製造視覺焦點。</strong></blockquote><hr id="3e290d98-b319-8085-920a-cf35adb5203f" dir="auto"/><h3 id="3e290d98-b319-8030-b303-ebc16fbd651c" class="block-color-blue" data-notion-highlight="blue" dir="auto">八、「清心福全」文字與字體</h3><p id="3e290d98-b319-80c7-998c-edc49bdd0754" class="" dir="auto">現在的品牌 Logo 經過簡化。</p><p id="3e290d98-b319-80c8-9557-fb771eae0e36" class="" dir="auto">字體設計不是單純使用一般黑體，而是將「微笑」的概念融入文字線條。</p><p id="3e290d98-b319-8097-8fa5-e72f0c1549fb" class="" dir="auto">因此可以用這些詞描述清心的字體：</p><ul id="3e290d98-b319-806b-aa5c-cd57459c32cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓潤</li></ul><ul id="3e290d98-b319-801b-95c2-c546b12b43b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和</li></ul><ul id="3e290d98-b319-80e4-9da2-ed5bff5c0c3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">流線</li></ul><ul id="3e290d98-b319-8031-98da-d15c2f6d01ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">親切</li></ul><ul id="3e290d98-b319-80d6-9779-c7d766bedf8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">有弧度</li></ul><ul id="3e290d98-b319-80bb-9574-c9d59ce6ec39" class="bulleted-list" dir="auto"><li style="list-style-type:disc">帶有微笑感</li></ul><p id="3e290d98-b319-80be-9506-e37f8fdd50ba" class="" dir="auto">整體不是銳利、科技感、硬派，而是偏向：</p><blockquote id="3e290d98-b319-803d-9136-dadd5865f58c" class="" dir="auto"><strong>圓潤、生活化、親民。</strong></blockquote><p id="3e290d98-b319-80cc-a0a0-caed5452a9aa" class="" dir="auto">清心的品牌重塑歷時約一年半，核心概念並不是完全拋棄舊品牌，而是在保留消費者熟悉的品牌記憶下進行簡化與年輕化。</p><hr id="3e290d98-b319-80ba-be18-e054daba39cd" dir="auto"/><h3 id="3e290d98-b319-8046-b822-e28f153b5451" class="block-color-blue" data-notion-highlight="blue" dir="auto">九、清心的色彩系統</h3><h3 id="3e290d98-b319-8048-852f-f5ae801826b3" class="" dir="auto">1. 核心色</h3><h3 id="3e290d98-b319-80f2-ba82-c5699fd2300d" class="" dir="auto">🟩 清心綠</h3><p id="3e290d98-b319-8014-bd12-d283262d0eea" class="" dir="auto">可以形容：</p><blockquote id="3e290d98-b319-80b8-aa64-c7eacd7b2b75" class="" dir="auto">清新、自然、茶感、親民、穩定、在地、日常</blockquote><p id="3e290d98-b319-809c-8314-d30b12771dab" class="" dir="auto">它不是非常螢光或高科技的綠，而是比較穩定、具有茶飲與自然感的品牌綠。</p><hr id="3e290d98-b319-80ef-93ff-e7c4bcf197a9" dir="auto"/><h3 id="3e290d98-b319-80b6-9358-edafd29b2348" class="" dir="auto">❤️ 微笑紅</h3><p id="3e290d98-b319-80fb-b13e-cbb393787805" class="" dir="auto">主要集中在「微笑紅心」。</p><p id="3e290d98-b319-809a-9faf-df0946311740" class="" dir="auto">可以形容：</p><blockquote id="3e290d98-b319-809a-927a-d074b712d084" class="" dir="auto">熱情、親切、情感、活力、喜悅、用心</blockquote><p id="3e290d98-b319-8021-b6af-fd01cdef4e5b" class="" dir="auto">而且紅色通常不是大面積使用，而是作為視覺焦點。</p><p id="3e290d98-b319-80fb-b4cd-dbb30b6d40c7" class="" dir="auto">因此：</p><blockquote id="3e290d98-b319-8002-a53d-f83b03930eb7" class="block-color-orange" data-notion-highlight="orange" dir="auto"><strong>綠色負責品牌辨識，紅心負責視覺記憶。</strong></blockquote><hr id="3e290d98-b319-8013-90af-dcaabc1979a8" dir="auto"/><h3 id="3e290d98-b319-8062-8d3b-ef5788ed459a" class="" dir="auto">2. 官方色號？</h3><p id="3e290d98-b319-8006-a3b8-cdba8e7a295b" class="" dir="auto">目前公開資料中，沒有找到清心福全官方公布完整的：</p><ul id="3e290d98-b319-806a-8150-c121f76c8dca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">HEX</li></ul><ul id="3e290d98-b319-8017-82d3-f337868d7ae6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">RGB</li></ul><ul id="3e290d98-b319-80c0-81a0-dde0ba2d1e3a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CMYK</li></ul><ul id="3e290d98-b319-80e7-a2d2-d5992d875ece" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pantone</li></ul><p id="3e290d98-b319-8001-bad3-de153e2e283e" class="" dir="auto">品牌標準色表。</p><p id="3e290d98-b319-806d-8ded-db3895dfc569" class="" dir="auto">因此如果做作業，不建議直接宣稱某個 HEX 是「清心官方色號」。</p><p id="3e290d98-b319-8030-af4c-d1704a5c8e90" class="" dir="auto">如果只是自己製作圖卡，可以使用接近品牌視覺的工作色：</p><table id="3e290d98-b319-806b-8f2b-f48bb2a0261a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e290d98-b319-8034-812e-c04b87d84048" dir="ltr"><th id="gybO" class="simple-table-header-color simple-table-header">色彩</th><th id="PqHh" class="simple-table-header-color simple-table-header">建議工作色</th><th id="?~Nj" class="simple-table-header-color simple-table-header">用途</th></tr></thead><tbody><tr id="3e290d98-b319-8071-9821-f411b8da1d4e" dir="ltr"><td id="gybO" class="">清心綠</td><td id="PqHh" class=""><code>#006B45</code> 左右</td><td id="?~Nj" class="">主色、背景、標題</td></tr><tr id="3e290d98-b319-801c-acdd-c9e3b33d6399" dir="ltr"><td id="gybO" class="">微笑紅</td><td id="PqHh" class=""><code>#E53935</code> 左右</td><td id="?~Nj" class="">心形、重點</td></tr><tr id="3e290d98-b319-80cc-a1f2-ead11a742084" dir="ltr"><td id="gybO" class="">米白</td><td id="PqHh" class=""><code>#F7F5ED</code> 左右</td><td id="?~Nj" class="">背景、留白</td></tr><tr id="3e290d98-b319-8061-ad82-e87d6729b436" dir="ltr"><td id="gybO" class="">深墨綠</td><td id="PqHh" class=""><code>#173D32</code> 左右</td><td id="?~Nj" class="">文字</td></tr><tr id="3e290d98-b319-805b-88fb-c0df2235b541" dir="ltr"><td id="gybO" class="">原木色</td><td id="PqHh" class=""><code>#B58B5A</code> 左右</td><td id="?~Nj" class="">二代店延伸</td></tr></tbody></table><p id="3e290d98-b319-80e2-b2e5-f2c31d5bb5f3" class="" dir="auto">以上應標註為：</p><blockquote id="3e290d98-b319-8076-b9e8-d702616e8c7f" class="" dir="auto"><strong>視覺取樣／設計建議色</strong></blockquote><p id="3e290d98-b319-8006-9962-cfaa80fad63b" class="" dir="auto">而不是官方品牌標準色。</p><hr id="3e290d98-b319-800f-8ad3-cea02255d734" dir="auto"/><h3 id="3e290d98-b319-801f-987d-de9154938f11" class="block-color-blue" data-notion-highlight="blue" dir="auto">十、木色是不是清心 Logo 的顏色？</h3><p id="3e290d98-b319-8066-89f7-c9eda249c425" class="" dir="auto">不是。</p><p id="3e290d98-b319-800c-b212-d7d2a8b30245" class="" dir="auto">這一點要區分：</p><h3 id="3e290d98-b319-8073-a841-dea5760c4313" class="" dir="auto">Logo 本身</h3><blockquote id="3e290d98-b319-804d-ba53-c2e8675dc29e" class="" dir="auto">🟩 綠色＋❤️ 紅色＋文字</blockquote><h3 id="3e290d98-b319-80ec-98dc-d04a826744cc" class="" dir="auto">整體品牌空間</h3><blockquote id="3e290d98-b319-8002-afe1-d895f14e2d5e" class="" dir="auto">🟩 綠色＋❤️ 紅色＋🤍 米白＋🪵 原木</blockquote><p id="3e290d98-b319-8015-9a02-e2c54699b5fb" class="" dir="auto">第二代店型開始大量使用比較現代、簡約的空間設計，其中包含原木元素。</p><p id="3e290d98-b319-80f5-b79c-c5e9901b76da" class="" dir="auto">因此「木色」可以作為：</p><blockquote id="3e290d98-b319-809a-b6c9-e804e20c7297" class="" dir="auto"><strong>清心品牌空間視覺</strong></blockquote><p id="3e290d98-b319-8025-a733-fc5b08256203" class="" dir="auto">而不是：</p><blockquote id="3e290d98-b319-80f8-8b7f-c90b7cf8983d" class="" dir="auto"><strong>清心 Logo 核心色。</strong></blockquote><hr id="3e290d98-b319-8002-8bca-d2e8c96f0d7a" dir="auto"/><h3 id="3e290d98-b319-801a-a05b-c8dcf7e67b46" class="block-color-blue" data-notion-highlight="blue" dir="auto">十一、二代店與品牌視覺轉型</h3><p id="3e290d98-b319-80aa-af22-c0096b9ae03e" class="" dir="auto">「二代店」指的是<strong>新一代店面設計</strong>，不是「第二代 Logo」。</p><p id="3e290d98-b319-80c1-920a-e8068b99a302" class="" dir="auto">第二代開始接手後，清心嘗試將傳統的：</p><blockquote id="3e290d98-b319-80ce-829e-d64e994b95f2" class="" dir="auto">白鐵吧檯＋傳統飲料店</blockquote><p id="3e290d98-b319-804d-b86b-e75fe799db11" class="" dir="auto">轉變為：</p><blockquote id="3e290d98-b319-80b5-8dd7-c94c17cd0c5f" class="" dir="auto">綠色＋原木＋簡約＋現代</blockquote><p id="3e290d98-b319-80f8-b954-db8782caacfa" class="" dir="auto">但一開始改造後，消費者甚至有人認為：</p><blockquote id="3e290d98-b319-809d-acd3-d318436488cd" class="" dir="auto">「這不是清心吧？」</blockquote><p id="3e290d98-b319-80d8-b4bd-cd4b3c83f4b4" class="" dir="auto">因為舊品牌印象實在太深。</p><p id="3e290d98-b319-8027-aafb-cb91069b89db" class="" dir="auto">因此清心沒有一次把全台門市全部換掉，而採取比較漸進的方式，以區域、商圈逐步更新。</p><p id="3e290d98-b319-801e-94d4-f90208c3614f" class="" dir="auto">這也反映出品牌轉型的一個重要問題：</p><blockquote id="3e290d98-b319-80d3-afe1-c49a55010568" class="" dir="auto"><strong>品牌更新不能只考慮「新的視覺好不好看」，還要考慮消費者是否仍然認得它。</strong></blockquote><hr id="3e290d98-b319-80d6-9dd2-ed0ffa74f916" dir="auto"/><h3 id="3e290d98-b319-8063-9c3e-d17842fad1cd" class="block-color-blue" data-notion-highlight="blue" dir="auto">十二、清心的 IP 聯名</h3><h3 id="3e290d98-b319-8044-b326-e04f0f8be316" class="block-color-orange" data-notion-highlight="orange" dir="auto">1. 第二代接班後開始積極發展 IP 行銷</h3><p id="3e290d98-b319-807e-8d9c-ec6c9af00c46" class="" dir="auto">2017 年趙啟宏接手後，清心開始積極透過 IP 合作吸引年輕消費者。</p><p id="3e290d98-b319-80fa-87f5-cdb99a9a28a7" class="block-color-orange" data-notion-highlight="orange" dir="auto">通過多次合作發現，女性消費者在手搖飲品市場中更願意投入購買周邊商品。可能是因為女性消費者通常在購物方面具有較強的購買力，對於他們喜愛的角色周邊產品有著較高的購買意願。即使男性消費者也有購買角色周邊的情況，但女性消費者在這方面的接受度更高。</p><p id="3e290d98-b319-80f7-982b-eabc37ef607f" class="" dir="auto">原文網址: 動腦新聞 https://www.brain.com.tw/news/articlecontent?ID=51774#ZAFX4PMC</p><p id="3e290d98-b319-8070-8d4f-f3528a069050" class="" dir="auto">其中具有代表性的就是：</p><blockquote id="3e290d98-b319-806a-8bef-d3fd92dc4a3b" class="" dir="auto"><strong>三麗鷗 × 蛋黃哥</strong></blockquote><p id="3e290d98-b319-80dd-a51b-fdc9dafc8b65" class="" dir="auto">相關報導指出，蛋黃哥合作讓清心的年輕化形象更加明顯，聯名期間銷售也曾出現約 30% 的成長。</p><hr id="3e290d98-b319-80bd-9c1d-e890c4ecd1e3" dir="auto"/><h3 id="3e290d98-b319-8045-9b3e-f534f287949e" class="block-color-blue" data-notion-highlight="blue" dir="auto">十三、聯名杯子、杯膜、吸管套到底是誰設計？</h3><h3 id="3e290d98-b319-80a7-992c-ca3f4bc59f4b" class="" dir="auto">不是單純「全部內部做」</h3><p id="3e290d98-b319-8033-a0d9-fba94517c99a" class="" dir="auto">目前公開資料看起來，比較接近：</p><blockquote id="3e290d98-b319-807e-9d34-eb258422deff" class="block-color-orange" data-notion-highlight="orange" dir="auto"><strong>清心內部企劃／設計＋ IP 授權方審核＋ 視覺與製作端共同執行</strong></blockquote><p id="3e290d98-b319-80fe-be2f-deb5790392c0" class="" dir="auto">而不是「全部外包給一間固定設計公司」。</p><hr id="3e290d98-b319-8001-a5f2-cc2ab86d6dd4" dir="auto"/><h3 id="3e290d98-b319-8056-bea2-fa2b61c18da5" class="" dir="auto">1. 清心內部有自己的設計與品牌能力</h3><p id="3e290d98-b319-8086-acda-f9f0bfd19aff" class="" dir="auto">清心過去就有進行：</p><ul id="3e290d98-b319-8061-8a93-e958a19e62b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">廣告設計</li></ul><ul id="3e290d98-b319-8045-b395-d88913247dd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網路行銷</li></ul><ul id="3e290d98-b319-80f3-97e9-fe5703245e88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">動畫</li></ul><ul id="3e290d98-b319-8099-95f0-fa63963da4fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌視覺</li></ul><ul id="3e290d98-b319-80c9-8708-f226eb2959f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">門市設計</li></ul><p id="3e290d98-b319-8028-85bc-d73f3e04b66a" class="" dir="auto">等相關工作。</p><p id="3e290d98-b319-80b2-98fa-edd028f3f53a" class="" dir="auto">第二代品牌轉型後，也建立了內部設計能力，負責整體品牌更新。</p><hr id="3e290d98-b319-80ac-9144-f932fa1432d6" dir="auto"/><h3 id="3e290d98-b319-80ca-9d9f-d9a62d0724c0" class="" dir="auto">2. IP 聯名需要和授權方共同確認</h3><p id="3e290d98-b319-80e3-a5bd-ee2fbf8a0d9c" class="" dir="auto">以 2017 年蛋黃哥聯名為例：</p><p id="3e290d98-b319-8072-b39e-e7316c9cddef" class="" dir="auto">清心必須與三麗鷗進行大量溝通。</p><p id="3e290d98-b319-8058-ab48-f08758ce8122" class="" dir="auto">包括：</p><ul id="3e290d98-b319-8042-9a14-c81a654de205" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文字</li></ul><ul id="3e290d98-b319-8071-a320-c538b1913e7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字型</li></ul><ul id="3e290d98-b319-80f5-83a0-e8972f3c4c4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">顏色</li></ul><ul id="3e290d98-b319-8010-b6ca-da6c7c5f0aa8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">角色呈現方式</li></ul><ul id="3e290d98-b319-80dd-a9a0-fa688bbf8108" class="bulleted-list" dir="auto"><li style="list-style-type:disc">杯型</li></ul><ul id="3e290d98-b319-800b-abba-d6b0f9fe5161" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺配置</li></ul><p id="3e290d98-b319-80d8-902b-d9949458532a" class="" dir="auto">都需要經過授權方確認。</p><p id="3e290d98-b319-8049-8f46-fa9e28e31005" class="" dir="auto">據相關報導，當時曾經做出：</p><blockquote id="3e290d98-b319-803f-b28c-fe5f38b1cc45" class="" dir="auto"><strong>10 多個提案、20～30 種杯型</strong></blockquote><p id="3e290d98-b319-806e-b7eb-f86cbe8ed556" class="" dir="auto">並經過數個月來回討論。</p><p id="3e290d98-b319-80f8-ab86-fa1475e9db1d" class="" dir="auto">而且最後不只是杯子：</p><blockquote id="3e290d98-b319-80f2-a2dd-e68e2de29d2b" class="" dir="auto"><strong>杯子、吸管、杯膜等包裝都進行了聯名設計。</strong></blockquote><hr id="3e290d98-b319-8072-abc6-df703dbd23e0" dir="auto"/><h3 id="3e290d98-b319-8028-b9dc-f22dece8194d" class="block-color-blue" data-notion-highlight="blue" dir="auto">十四、那清心有沒有請外部設計師？</h3><p id="3e290d98-b319-8014-b94f-f3c608fa69fd" class="" dir="auto">有。</p><p id="3e290d98-b319-8069-946d-fe0df660e8b9" class="" dir="auto">這點很重要，因為可以證明：</p><blockquote id="3e290d98-b319-8076-a152-e39db0c69e5d" class="" dir="auto"><strong>清心不是「所有設計都自己做」。</strong></blockquote><p id="3e290d98-b319-80a5-b8a1-ffb3293027b6" class="block-color-orange" data-notion-highlight="orange" dir="auto">例如清心曾邀請視覺設計師<strong>蕭青陽</strong>，設計品牌專屬杯系列「勵志銘 × 靈感塗鴉」。</p><p id="3e290d98-b319-8069-8b2a-e7be6e3c9fa5" class="" dir="auto">所以清心的設計模式比較像：</p><blockquote id="3e290d98-b319-80ed-ac86-c0bcab5d7bb7" class="" dir="auto"><strong>內部品牌團隊掌握品牌方向＋ 外部設計師／創作者合作＋ 聯名 IP 授權方審核</strong></blockquote><p id="3e290d98-b319-80c9-8768-d9f5c48f7fd4" class="" dir="auto">而不是固定全部交給某一家設計公司。</p><p id="3e290d98-b319-80a5-83f8-f917f55be998" class="" dir="auto">目前公開資料也沒有顯示「有一間固定設計公司負責清心所有 IP 聯名包裝」。</p><hr id="3e290d98-b319-803a-a644-f422213241ab" dir="auto"/><h3 id="3e290d98-b319-806b-93f2-ceef9c531fb9" class="block-color-blue" data-notion-highlight="blue" dir="auto">十五、清心品牌視覺 </h3><p id="3e290d98-b319-808c-a011-eef4958bfaa8" class="" dir="auto">如果把前面的分析全部濃縮，可以整理成：</p><h2 id="3e290d98-b319-80e9-97ab-ea125f2d218b" class="" dir="auto">清心福全</h2><ol type="1" id="3e290d98-b319-8061-8699-d77e67af3a3e" class="numbered-list" start="1" dir="auto"><li>核心符號：❤️ <strong>微笑紅心</strong></li></ol><ol type="1" id="3e290d98-b319-8007-a68a-e38cba357b86" class="numbered-list" start="2" dir="auto"><li>核心色彩：🟩 <strong>清心綠、</strong>❤️ <strong>微笑紅</strong></li></ol><ol type="1" id="3e290d98-b319-80e9-aa28-f085c70dc6ed" class="numbered-list" start="3" dir="auto"><li>輔助色彩：🤍 <strong>米白、</strong>🪵 <strong>原木色</strong></li></ol><ol type="1" id="3e290d98-b319-801e-af2f-c875142f0efe" class="numbered-list" start="4" dir="auto"><li>字體特徵：<strong>圓潤、流線、柔和、帶微笑弧度</strong></li></ol><ol type="1" id="3e290d98-b319-80f5-be68-ef0860230b59" class="numbered-list" start="5" dir="auto"><li>核心形狀：<strong>心形、圓角、方形、弧線</strong></li></ol><ol type="1" id="3e290d98-b319-8004-a38f-f66e813004c9" class="numbered-list" start="6" dir="auto"><li>材質／情境：<strong>茶、飲料杯、透明杯膜、原木、白色</strong></li></ol><ol type="1" id="3e290d98-b319-8039-9395-fdaa23bc1e10" class="numbered-list" start="7" dir="auto"><li>品牌感受：<strong>親切 × 日常 × 在地 × 清新 × 人情味</strong></li></ol><h3 id="3e290d98-b319-8063-8d49-e8d164c172c1" class="" dir="auto">視覺策略</h3><blockquote id="3e290d98-b319-805f-8ab6-ddfb2b00da9f" class="" dir="auto"><strong>綠色建立品牌辨識 → 紅心製造視覺焦點 → 圓潤線條傳達親切感</strong></blockquote><hr id="3e290d98-b319-80d5-ab23-c3b9cea4864c" dir="auto"/><h3 id="3e290d98-b319-80f1-86eb-f6e0554e9621" class="block-color-blue" data-notion-highlight="blue" dir="auto">十六、清心品牌發展可以濃縮成一條時間軸</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="3e290d98-b319-80e3-8b61-d22017b5a63d" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">1987
+│
+├─ 台南「清心冷飲站」成立
+│
+├─ 泡沫紅茶／泡沫綠茶
+│
+│
+1988
+│
+├─ 推出烏龍綠茶
+│
+├─ 建立產品特色
+│
+│
+1991
+│
+├─ 第一家加盟店
+│
+├─ 從台南走向全台
+│
+│
+2000s
+│
+├─ 加盟規模持續擴大
+│
+├─ 建立全台品牌辨識
+│
+│
+2012
+│
+├─ 茶葉農藥事件
+│
+├─ 品牌開始面臨信任與形象挑戰
+│
+│
+2016
+│
+├─ 隱藏版飲料爆紅
+│
+├─ 年輕族群開始透過社群討論清心
+│
+├─ Logo 大幅更新
+│
+│
+2017
+│
+├─ 第二代正式接班
+│
+├─ 蛋黃哥 IP 聯名
+│
+├─ 開始積極年輕化
+│
+│
+後續
+│
+├─ 持續 IP 聯名
+├─ 二代店型
+├─ 品牌視覺更新
+└─ 從傳統手搖飲品牌轉向更年輕的生活型品牌</code></pre><hr id="3e290d98-b319-8010-abca-fe5409f5ec6f" dir="auto"/><h3 id="3e290d98-b319-806c-bcb0-c45e8f17362b" class="block-color-blue" data-notion-highlight="blue" dir="auto">十七、整個品牌故事其實可以用三個關鍵字理解</h3><h3 id="3e290d98-b319-806c-bdc2-c71db4a24a74" class="" dir="auto">① 茶</h3><p id="3e290d98-b319-80ec-aa7d-ce73657e1a7b" class="" dir="auto">清心最初靠的是：</p><blockquote id="3e290d98-b319-801a-9fdf-e11c5cf8c5ce" class="" dir="auto"><strong>茶飲品質</strong></blockquote><p id="3e290d98-b319-80f2-96a6-f3e75a632762" class="" dir="auto">泡沫茶飲 → 烏龍綠茶 → 建立品牌基礎。</p><hr id="3e290d98-b319-8032-8f2a-c429dd9e400a" dir="auto"/><h3 id="3e290d98-b319-80a7-9a23-fb6e6890adcb" class="" dir="auto">② 客製</h3><p id="3e290d98-b319-80c1-b9cd-e5c21a802dcd" class="" dir="auto">清心很早就讓消費者：</p><blockquote id="3e290d98-b319-80a2-bcb7-e158d11de3f1" class="" dir="auto"><strong>自己決定怎麼喝</strong></blockquote><p id="3e290d98-b319-8042-9f9c-eff31e215352" class="" dir="auto">冰量、糖量、加料與特殊搭配，最後甚至發展出「隱藏版」。</p><hr id="3e290d98-b319-8007-a846-f1b251cd6429" dir="auto"/><h3 id="3e290d98-b319-802f-9cb3-c6d6b8ccef35" class="" dir="auto">③ 共創</h3><p id="3e290d98-b319-80a9-ad85-f905e881c4ee" class="" dir="auto">到了社群時代：</p><blockquote id="3e290d98-b319-80bd-a336-faf26b08359c" class="" dir="auto"><strong>消費者自己發現 → 分享 → 品牌觀察 → 品牌放大</strong></blockquote><p id="3e290d98-b319-809f-bbc4-dc9b4fb73268" class="" dir="auto">這讓清心開始更理解年輕消費者。</p><p id="3e290d98-b319-8002-bf12-e5fee7ad8043" class="" dir="auto">之後 IP 聯名又反過來變成：</p><blockquote id="3e290d98-b319-80bd-803c-e1f76d0131e7" class="" dir="auto"><strong>品牌主動創造話題 → 消費者分享</strong></blockquote><p id="3e290d98-b319-80b3-a2d6-dfc5c6266897" class="" dir="auto">所以可以看到清心的品牌轉型，其實不是突然從「老派」變成「年輕」，而是一條連續的路：</p><blockquote id="3e290d98-b319-8002-8fc1-ede19198db83" class="" dir="auto"><strong>好喝的茶 → 自由客製 → 隱藏版 → 社群分享 → IP 聯名 → 年輕化品牌</strong></blockquote><p id="3e290d98-b319-80d6-b6bc-cb4b0164be0b" class="" dir="auto">這也是清心福全最值得拿來做品牌分析的地方。</p><h2 id="3e290d98-b319-80ba-902d-f1c228edaee3" class="block-color-yellow_background" data-notion-highlight="yellow_background" dir="auto">二、現場實拍照片</h2><figure id="3e290d98-b319-80da-886f-ccbaa364f47c" class="image" data-notion-image="S__19734532.png" dir="ltr"><a href="S__19734532.png"><img style="width:543.7750244140625px" src="S__19734532.png"/></a></figure><h2 id="3e290d98-b319-8078-98b6-d018ab1927b2" class="block-color-yellow_background" data-notion-highlight="yellow_background" dir="auto">三、最具特色及推薦的前3名飲品</h2><p id="3e290d98-b319-8099-afe2-cacad2063205" class="" dir="auto">🧋 2026 清心福全網路人氣 TOP 5</p><p id="3e290d98-b319-80a8-afaf-c9def7d67cdd" class="" dir="auto">（茶尋 Tearch 使用者的評分與評論／</p><p id="3e290d98-b319-80fa-accd-c1e902a7b745" class="" dir="auto">是一款專為台灣手搖飲愛好者設計的紀錄與探索 App）</p><p id="3e290d98-b319-800a-ab7e-f30718b7972c" class="" dir="auto">🥇 1. 優多綠茶</p><p id="3e290d98-b319-8097-9eee-f97dc97a3914" class="" dir="auto">評分 4.6／315 則評論</p><p id="3e290d98-b319-8056-868c-cdcfa1bb3e6c" class="" dir="auto">也就是大家很常講的「多多綠」！<br/>特級綠茶＋清心優多，喝起來是酸酸甜甜、清爽的乳酸飲料感，也是清心最有辨識度的飲料之一。</p><figure id="3e290d98-b319-803c-9d9f-ce5327aa4dc1" class="image" data-notion-image="S__19734540_0.png" dir="ltr"><a href="S__19734540_0.png"><img style="width:543.7875366210938px" src="S__19734540_0.png"/></a></figure><p id="3e290d98-b319-802b-b810-fbba87951166" class="" dir="auto">🥈 2. 珍珠蜂蜜鮮奶普洱——「隱藏版」！</p><p id="3e290d98-b319-805f-a4d4-df6f2c5b62a5" class="" dir="auto">評分 4.4／208 則評論</p><p id="3e290d98-b319-80f7-a99b-fac357d11dc0" class="" dir="auto">它其實是：</p><p id="3e290d98-b319-80bf-814a-e6934f248ee3" class="" dir="auto">普洱茶＋鮮乳＋龍眼花蜜＋珍珠</p><p id="3e290d98-b319-80b9-966c-c9bb196f464b" class="" dir="auto">而且最有名的就是它的漸層外觀：上面是紅褐色的普洱茶，下面是乳白色鮮奶，底部還有珍珠。清心官方也說，這杯原本就是從消費者自己客製的喝法開始，後來因為網路爆紅，才逐漸成為大家口中的「清心隱藏版」。</p><figure id="3e290d98-b319-80bc-b08e-d0116bb0f83a" class="image" data-notion-image="S__19734541_0.png" dir="ltr"><a href="S__19734541_0.png"><img style="width:543.7875366210938px" src="S__19734541_0.png"/></a></figure><p id="3e290d98-b319-8049-a422-d03deb59cda4" class="" dir="auto"> 🥉 3. 紅心芭樂優多</p><p id="3e290d98-b319-8056-93b7-fe619b43376c" class="" dir="auto">評分 4.4／72 則評論</p><p id="3e290d98-b319-80f8-894d-d79d0d51c530" class="" dir="auto">紅心芭樂＋清心優多，喝起來會有芭樂的濃郁果香，加上優多的酸甜感，而且官方描述有一點芭樂沙沙的口感。它的外觀也滿漂亮，上面偏乳白、下面是紅心芭樂的珊瑚紅色，所以跟隱藏版一樣也是很有視覺效果的一杯。</p><figure id="3e290d98-b319-8008-b272-e7bfa84aaece" class="image" data-notion-image="S__19734542_0.png" dir="ltr"><a href="S__19734542_0.png"><img style="width:543.7875366210938px" src="S__19734542_0.png"/></a></figure><p id="3e290d98-b319-800b-86ee-e2a1feaac44e" class="" dir="auto">註：</p><p id="3e290d98-b319-80f2-9c6e-e0f2d1af6faf" class="" dir="auto">🍵 烏龍綠茶</p><p id="3e290d98-b319-80e1-9272-fdeaadf9caab" class="" dir="auto">品牌歷史非常重要的招牌，也是最初把品牌做出來的飲料。</p><figure id="3e290d98-b319-803a-8701-dc8c16982738" class="image" data-notion-image="S__19734543_0.png" dir="ltr"><a href="S__19734543_0.png"><img style="width:543.7875366210938px" src="S__19734543_0.png"/></a></figure><h2 id="3e290d98-b319-80f0-aa0f-ec3106601c02" class="block-color-yellow_background" data-notion-highlight="yellow_background" dir="auto">四、AI對話重點節錄</h2><h3 id="3e290d98-b319-80eb-9b9d-d70b948d5bf0" class="block-color-blue" data-notion-highlight="blue" dir="auto">重點一｜為什麼我感覺台南的清心福全越來越少？</h3><p id="3e290d98-b319-8012-a7d9-c01131ca8a73" class="block-color-yellow" data-notion-highlight="yellow" dir="auto"><strong>（實際的門市密度：現在台北市約有 70 家、新北約 143 家，台中約 139 家，台南約 48 家。）</strong></p><p id="3e290d98-b319-8082-b865-ec0ae153f2f6" class="" dir="auto"><strong>（所以至少從目前門市分布來看，北部與人口較密集的都會區確實有非常大量的清心門市。）</strong></p><p id="3e290d98-b319-8074-ab3f-f02c7a32c55d" class="" dir="auto">我：<br/>清心福全不是從台南開始的嗎？但我是台南人，自己以前住的地方明明常常看到清心，這幾年反而覺得家附近的店越來越少，可是來台北之後又覺得清心到處都是。這是因為清心慢慢離開台南了嗎？</p><p id="3e290d98-b319-8095-bafe-d2c8e468ddfe" class="" dir="auto">AI：<br/>不一定。清心福全創立於臺南，現在臺南仍有門市。不過，門市數量會隨新開、歇業或搬遷而變動，因此若要確認臺南門市是否真的減少，應比較不同年份的官方門市名單，並註明統計日期。</p><p id="3e290d98-b319-80f5-93a1-d8c929665d99" class="" dir="auto">你感受到的「變少」，可能與生活圈改變、常去地點不同，以及個別門市歇業或搬遷有關。清心從臺南發展，後來透過加盟制度拓展至全臺，因此臺北、新北等地也有許多門市。較穩妥的說法是，清心福全已從臺南在地品牌發展為全臺性的手搖飲品牌；至於臺南是否實際衰退，仍須透過門市數量比較判斷。</p><p id="3e290d98-b319-8092-9c0c-ddcb1999368f" class="" dir="auto">我：<br/>所以其實是我自己的生活範圍變了，加上有些店可能剛好收掉，才會覺得清心在台南變少？</p><p id="3e290d98-b319-800a-859b-ea3cdc063797" class="" dir="auto">AI：<br/>這可以作為一種可能的解釋，但不能確定是唯一原因。若要進一步判斷，還需要比較你過去生活圈與現在生活圈附近的門市變化，以及臺南不同時期的整體門市數量。</p><p id="3e290d98-b319-80e7-ae58-ee260d96a016" class="" dir="auto">⸻</p><h3 id="3e290d98-b319-8065-814d-df775c205c91" class="block-color-blue" data-notion-highlight="blue" dir="auto">重點二｜清心福全到底是怎麼開始轉型的？</h3><p id="3e290d98-b319-8042-b650-ea02040f7c9a" class="" dir="auto">我：<br/>那清心後來是怎麼從以前比較傳統的手搖飲店，變成現在這種很常跟 IP 聯名、店面也比較新的樣子？</p><p id="3e290d98-b319-8096-9821-e92fb9a0c782" class="" dir="auto">AI：<br/>它的轉型可以從品牌視覺、店面設計、IP 聯名與年輕化行銷等方向理解。關於 2016 年 Logo 更新、2017 年第二代接手，以及蛋黃哥聯名等資訊，應以清心福全官方新聞稿、官方社群貼文、品牌專訪與新聞報導交叉確認。</p><p id="3e290d98-b319-8005-8e83-d6c23b7fea40" class="" dir="auto">我：<br/>所以不是單純把 Logo 換掉，而是整個品牌一起重新整理？</p><p id="3e290d98-b319-807b-8e0a-e88b14be4ad4" class="" dir="auto">AI：<br/>可以這樣理解。清心的變化不只涉及 Logo，也包括店面、聯名活動與社群溝通方式。「微笑紅心」等既有識別元素若仍被保留，代表品牌可能是在原有形象上進行更新，而不是完全重新創造。不過，這種整理方式仍屬於對品牌發展的分析，應與官方明確說明的內容區分。</p><p id="3e290d98-b319-805b-9489-f24ef0e8ab46" class="" dir="auto">⸻</p><h3 id="3e290d98-b319-80b8-9cec-e06386d9de4d" class="block-color-blue" data-notion-highlight="blue" dir="auto">重點三｜為什麼清心不是一次把所有店都改掉？</h3><p id="3e290d98-b319-80ec-af70-f8d8555c3714" class="" dir="auto">我：<br/>我看到資料裡提到「二代店」，一開始不是直接全台一起改嗎？</p><p id="3e290d98-b319-8033-a915-c9d0c2d9a370" class="" dir="auto">AI：<br/>「二代店」的概念、第一間店的位置，以及是否為臺北天母店，應以清心福全官方說明、品牌專訪或新聞報導確認。從部分門市改裝與不同時期的店面樣式來看，清心的轉型可能不是一次完成，而是逐步進行。</p><p id="3e290d98-b319-80a3-8ca3-d1f4b4e5dd52" class="" dir="auto">至於改裝後有些消費者覺得「這不像清心」，以及品牌是否因此採取分階段改造，則需要訪談、調查或品牌方說明才能進一步確認。若沒有這些資料，只能將其視為對品牌改造過程的解讀。</p><p id="3e290d98-b319-80cf-90fa-c4fb4b4ced48" class="" dir="auto">我：<br/>所以後來才變成比較慢、比較區域性的方式？</p><p id="3e290d98-b319-8026-8258-ec947a9be081" class="" dir="auto">AI：<br/>可以從不同時期的門市改裝案例觀察到，品牌形象似乎是逐步調整，而不是所有門市同時改變。「不是把以前的清心丟掉，而是讓新的清心慢慢長出來」則是對這種轉型方式的詮釋。</p><p id="3e290d98-b319-80d3-bb77-ef93e18e1713" class="" dir="auto">⸻</p><h3 id="3e290d98-b319-803a-b2e0-c5557f0bfdd0" class="block-color-blue" data-notion-highlight="blue" dir="auto">重點四｜清心的 Logo 為什麼沒有全部重新設計？</h3><p id="3e290d98-b319-801b-b81a-e45d2323dd68" class="" dir="auto">我：<br/>如果品牌都已經年輕化了，為什麼不乾脆把 Logo 整個換掉？</p><p id="3e290d98-b319-80da-903f-cca010a6f674" class="" dir="auto">AI：<br/>Logo 不只涉及美觀，也關係到品牌辨識度。清心在更新視覺時，若仍保留「微笑紅心」等元素，便可以理解為在既有識別基礎上進行調整，而不是完全更換品牌形象。至於保留這些元素的具體原因，仍應以官方 Logo 說明、品牌識別資料或設計專訪為準。</p><p id="3e290d98-b319-8048-aabb-e753df8c8018" class="" dir="auto">我：<br/>所以它比較像「重新整理」而不是「重新創造」？</p><p id="3e290d98-b319-80e0-bff9-ff450a89903d" class="" dir="auto">AI：<br/>可以把它理解為「在保留部分既有識別元素的基礎上進行更新」。新字體、店面設計與 IP 聯名，則可能共同形成較年輕的品牌形象。因此，「讓大家還認得它，但感覺它變年輕了」適合作為本文對品牌轉型的解讀，而不是直接視為清心官方的說法。</p><h2 id="3e290d98-b319-802e-973c-eed2507ca54c" class="block-color-yellow_background" data-notion-highlight="yellow_background" dir="auto">五、AI對話連結</h2><p id="3e290d98-b319-805a-b6bc-fa78ee25004a" class="" dir="auto"><a href="https://chatgpt.com/share/6ab14c1c-cc38-83ee-a1a6-8248cf6916ce">https://chatgpt.com/share/6ab14c1c-cc38-83ee-a1a6-8248cf6916ce</a></p><h2 id="3e290d98-b319-8001-8d50-ff3d362c2df8" class="block-color-yellow_background" data-notion-highlight="yellow_background" dir="auto">六、生成圖卡</h2><figure id="3e290d98-b319-8055-9965-c5262f3bb0c2" class="image" data-notion-image="S__19734533.png" dir="ltr"><a href="S__19734533.png"><img style="width:543.7875366210938px" src="S__19734533.png"/></a></figure><figure id="3e290d98-b319-801e-a4dc-d1b0ccb7d509" class="image" data-notion-image="S__19734531.png" dir="ltr"><a href="S__19734531.png"><img style="width:543.7875366210938px" src="S__19734531.png"/></a></figure><h2 id="3e290d98-b319-8062-b97f-d41bad0833d0" class="block-color-yellow_background" data-notion-highlight="yellow_background" dir="auto">七、心得</h2><p id="3e290d98-b319-8028-b90a-f6934b02a680" class="" dir="auto">　　這次整理清心福全，我覺得跟 AI 一直來回討論滿有幫助的。一開始我只是覺得自己以前在台南常看到清心，但現在好像變少了，所以直接猜是不是清心慢慢離開台南。後來問了 AI 才發現，這其實不能直接下結論，還要考慮自己的生活圈、門市變動，以及清心後來往全台發展的情況。</p><p id="3e290d98-b319-80d7-b571-d71f73b5efec" class="" dir="auto">　　在研究清心轉型時也是，我原本以為就是「換 Logo、開始跟 IP 聯名」，但從 AI 的回答中，我繼續<strong>詢問延伸問題</strong>，一直追問背後的原因和細節，才慢慢發現其實還有二代店、客製化、隱藏版飲料、社群分享等很多因素，也讓我可以<strong>從不同角度更完整地了解</strong>這個品牌。</p><p id="3e290d98-b319-80b1-8e75-e350123b2982" class="" dir="auto">　　我覺得這次最大的收穫，是開始會去<strong>分辨 AI 說的是資料、推測，還是真的有證據，而不是直接把答案全部照單全收</strong>。AI 對我來說比較像一個可以一直討論、幫我把想法<strong>越挖越深</strong>的對象。</p><p id="3e290d98-b319-809d-acf6-c56367e658c2" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
