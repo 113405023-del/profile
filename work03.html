@@ -1,0 +1,817 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>配色與字型討論</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3e990d98-b319-802f-a783-c0b590f096fd" class="page sans"><header><h1 class="page-title" dir="auto">配色與字型討論</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-created_time"><th><span class="icon property-icon"><img src="https://app.notion.com/icons/clock_gray.svg" style="width:14px;height:14px;display:block"/></span>Created</th><td><time datetime="2026-09-29T07:31">2026年9月29日 上午7:31</time></td></tr></tbody></table></header><div class="page-body"><p id="3e990d98-b319-80a4-b27d-c861f0e136a9" class="" dir="auto"><mark class="highlight-gray_background" data-notion-highlight="gray_background">目錄：</mark></p><p id="3e990d98-b319-8002-b411-e1a9e3800d9f" class="" dir="auto"><mark class="highlight-gray_background" data-notion-highlight="gray_background">台灣高鐵配色設計筆記（含連結與圖卡）———第一部分</mark></p><p id="3e990d98-b319-80bd-8456-efe0664f7b4b" class="" dir="auto"><mark class="highlight-gray_background" data-notion-highlight="gray_background">文鼎新黑體的字體設計筆記（含連結與圖卡）———第二部分</mark></p><p id="3e990d98-b319-8033-8f88-e84709a7c3f7" class="" dir="auto"><mark class="highlight-gray_background" data-notion-highlight="gray_background">心得———第三部分</mark></p><p id="3ea90d98-b319-8022-9938-c677385fe3d9" class="" dir="auto"><mark class="highlight-gray_background" data-notion-highlight="gray_background">設計作品———第四部分</mark></p><p id="3e990d98-b319-80bd-9073-ee9fe7315e44" class="" dir="auto">
+</p><h1 id="3e990d98-b319-802c-bfbe-caf92f6e1ad6" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange"><strong>台灣高鐵配色設計筆記</strong></mark></h1><p id="3e990d98-b319-8035-9794-ee518634264d" class="" dir="auto">連結🔗：<a href="https://chatgpt.com/share/6abafa1d-9f38-83ee-8f4d-c8254104cedb">https://chatgpt.com/share/6abafa1d-9f38-83ee-8f4d-c8254104cedb</a></p><h1 id="3e990d98-b319-8084-9afb-e526354e7204" class="" dir="auto"><strong>一、台灣高鐵為什麼使用「橘＋灰＋白」？</strong></h1><p id="3e990d98-b319-80d1-bf9d-d38591585467" class="" dir="auto">台灣高鐵的視覺識別核心主要是：</p><p id="3e990d98-b319-807a-b268-fb0a66242612" class="" dir="auto"><strong>橘色＋兩階灰色</strong></p><p id="3e990d98-b319-80e4-a6bf-fb3f47f7b9ef" class="" dir="auto">白色則比較像是車體與版面中的<strong>背景色、留白色</strong>，不完全算是品牌核心色。</p><p id="3e990d98-b319-802a-bcf0-fd619f56d01c" class="" dir="auto"><strong>1. 橘色 🟧</strong></p><p id="3e990d98-b319-802d-ad46-f7020555317a" class="" dir="auto">官方對橘色的說明是：</p><ul id="3e990d98-b319-80bc-a928-ea7445af6963" class="bulleted-list" dir="auto"><li style="list-style-type:disc">象徵 <strong>明亮的未來</strong></li></ul><ul id="3e990d98-b319-80e1-b216-d8916d9c29b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傳達 <strong>樂觀的精神</strong></li></ul><ul id="3e990d98-b319-80c9-95a7-cee68906497a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是整個識別系統中最具有辨識度的高彩度色彩</li></ul><p id="3e990d98-b319-8085-9303-c8162ab8390f" class="" dir="auto">在設計上，橘色也具有：</p><ul id="3e990d98-b319-8029-bbf3-c51d39acd94c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高辨識度</li></ul><ul id="3e990d98-b319-803c-8603-d3505953f710" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活力</li></ul><ul id="3e990d98-b319-80e6-ba38-e32d644ff7c5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">溫暖感</li></ul><ul id="3e990d98-b319-8065-b4c7-d7fba23fe163" class="bulleted-list" dir="auto"><li style="list-style-type:disc">速度感</li></ul><ul id="3e990d98-b319-8029-ae52-fd17a8e7073d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">年輕、現代的感覺</li></ul><p id="3e990d98-b319-80d3-a929-f9ad4b32f2f6" class="" dir="auto">因此很適合用在交通運輸品牌中，讓原本偏理性、科技感的灰色系不會太冰冷。</p><p id="3e990d98-b319-80e6-a384-fc6dec7ac159" class="" dir="auto"><strong>2. 灰色 🩶</strong></p><p id="3e990d98-b319-804c-b677-dc82f77b081e" class="" dir="auto">高鐵使用<strong>兩階灰色</strong>。</p><p id="3e990d98-b319-8042-b553-ceb6aa5ef44f" class="" dir="auto">官方將灰色與：</p><ul id="3e990d98-b319-80c0-9cf6-ecc033a696b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>進步科技</strong></li></ul><ul id="3e990d98-b319-809b-930b-d0c4218b3a2e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>人性觀點</strong></li></ul><ul id="3e990d98-b319-8030-8ccb-e3b4937ae8e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">質感</li></ul><ul id="3e990d98-b319-808a-90af-de1823de4cf0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深度</li></ul><p id="3e990d98-b319-8081-ba05-eb41ff3f50ec" class="" dir="auto">連結在一起。</p><p id="3e990d98-b319-80a4-8a7c-c7f25ec2d2c8" class="" dir="auto">灰色本身也容易讓人聯想到：</p><ul id="3e990d98-b319-8014-9b75-ec212546eb58" class="bulleted-list" dir="auto"><li style="list-style-type:disc">金屬</li></ul><ul id="3e990d98-b319-805c-973a-e50172ba73df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">科技</li></ul><ul id="3e990d98-b319-800e-b34e-f3cc2d95d3a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">機械</li></ul><ul id="3e990d98-b319-80de-89f4-d3f6a74fb08e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">都市</li></ul><ul id="3e990d98-b319-80d1-85ce-f65b0a381974" class="bulleted-list" dir="auto"><li style="list-style-type:disc">穩定</li></ul><ul id="3e990d98-b319-8053-9eb9-eef71898ebdb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">理性</li></ul><p id="3e990d98-b319-8067-bb83-e38c6a82f417" class="" dir="auto">所以很適合用來建立高鐵的<strong>科技與交通工具形象</strong>。</p><p id="3e990d98-b319-803a-802e-df355d5fda32" class="" dir="auto"><strong>3. 白色 ⬜</strong></p><p id="3e990d98-b319-80dd-b135-c4b13639de37" class="" dir="auto">白色雖然不是高鐵最主要的品牌識別色，但大量存在於車體與視覺空間中。</p><p id="3e990d98-b319-8090-b93c-cffa1d23bac3" class="" dir="auto">可以帶來：</p><ul id="3e990d98-b319-80ce-9b45-d234f4525338" class="bulleted-list" dir="auto"><li style="list-style-type:disc">乾淨</li></ul><ul id="3e990d98-b319-8076-a062-fb9d82ee2e7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明亮</li></ul><ul id="3e990d98-b319-8077-9d15-e9e176828543" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡潔</li></ul><ul id="3e990d98-b319-808c-b800-ef20959e1088" class="bulleted-list" dir="auto"><li style="list-style-type:disc">空間感</li></ul><ul id="3e990d98-b319-8090-981e-ec5660881293" class="bulleted-list" dir="auto"><li style="list-style-type:disc">留白</li></ul><p id="3e990d98-b319-800f-bbf7-eb55cd637f74" class="" dir="auto">也能讓橘色與灰色更加突出。</p><h1 id="3e990d98-b319-80a9-9c8b-fa3c83893c39" class="" dir="auto"><strong>二、為什麼是「橘色」，而不是紅色或黃色？</strong></h1><p id="3e990d98-b319-805f-824e-eae81d55ae80" class="" dir="auto">可以從<strong>色彩性格與功能</strong>來理解。</p><table id="3e990d98-b319-80b5-928a-f642678c74b6" class="simple-table" dir="ltr"><tbody><tr id="3e990d98-b319-8069-a50c-d7127ed58c3b" dir="ltr"><td id="l|gd" class=""><strong>顏色</strong></td><td id="gKI|" class=""><strong>容易產生的感覺</strong></td><td id="M`x]" class=""><strong>可能的問題</strong></td></tr><tr id="3e990d98-b319-8003-8ccd-e2d03179c38f" dir="ltr"><td id="l|gd" class="">🔴 紅色</td><td id="gKI|" class="">強烈、警示、速度、危險</td><td id="M`x]" class="">容易有警告、危險感</td></tr><tr id="3e990d98-b319-80ad-8746-cb5b5746e6ec" dir="ltr"><td id="l|gd" class="">🟡 黃色</td><td id="gKI|" class="">明亮、活潑、警示、醒目</td><td id="M`x]" class="">容易偏向警示色</td></tr><tr id="3e990d98-b319-803b-9018-c2e0841ef962" dir="ltr"><td id="l|gd" class="">🟧 橘色</td><td id="gKI|" class="">活力、溫暖、樂觀、現代</td><td id="M`x]" class="">能兼顧辨識度與親和力</td></tr></tbody></table><p id="3e990d98-b319-8058-aaa4-f4820e151f8a" class="" dir="auto">所以橘色剛好位在：</p><p id="3e990d98-b319-80bc-b5f8-d58ad134de34" class="" dir="auto"><strong>紅色的活力 × 黃色的明亮</strong></p><p id="3e990d98-b319-808d-8428-f306c7c8cf5b" class="" dir="auto">之間。</p><p id="3e990d98-b319-8004-ba70-e19cd731f478" class="" dir="auto">它既夠醒目，又不會像紅色那麼具有警戒性，也不像黃色那麼容易直接聯想到「警示」。</p><p id="3e990d98-b319-8005-8b70-cb6963523eb4" class="" dir="auto"><strong>可以簡化成：</strong></p><p id="3e990d98-b319-803c-a7e4-f624176939f2" class="" dir="auto"><strong>灰色 → 科技、理性</strong></p><p id="3e990d98-b319-80ba-b309-d94ac910bff8" class="" dir="auto">＋</p><p id="3e990d98-b319-808b-99f4-e3ad86702e4c" class="" dir="auto"><strong>橘色 → 活力、未來、樂觀</strong></p><p id="3e990d98-b319-80c5-8841-ce4e95b45367" class="" dir="auto">＋</p><p id="3e990d98-b319-806c-9b3b-c6aa7706562d" class="" dir="auto"><strong>白色 → 乾淨、空間</strong></p><p id="3e990d98-b319-806d-ba84-fece025ee033" class="" dir="auto">→ 形成比較完整的高鐵品牌形象。</p><h1 id="3e990d98-b319-80fd-94fd-c458e00369d8" class="" dir="auto"><strong>三、高鐵的 LOGO 有什麼設計概念？</strong></h1><p id="3e990d98-b319-801c-854a-c38922103a11" class="" dir="auto">高鐵的標誌造型可以聯想到：</p><p id="3e990d98-b319-809a-9c3d-cf2e7c6fc9b0" class="" dir="auto"><strong>「飛舞中的旗幟」</strong></p><p id="3e990d98-b319-8035-b2d7-f679d748bbb0" class="" dir="auto">其中「T」也具有多重聯想，例如：</p><ul id="3e990d98-b319-80d3-9486-e05839d26e71" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Transportation</strong>：交通</li></ul><ul id="3e990d98-b319-80ab-9aed-c21fd77de22d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Technology</strong>：科技</li></ul><ul id="3e990d98-b319-80c0-a64d-e213d349aac7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Taiwan</strong>：台灣</li></ul><ul id="3e990d98-b319-8084-a52a-c2cc4fc8b80c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Touch</strong>：人與交通的連結</li></ul><p id="3e990d98-b319-80b1-b8b7-e357f932024a" class="" dir="auto">因此 LOGO 並不是單純把「高鐵」兩個字做成圖案，而是希望同時傳達<strong>交通、科技與台灣</strong>的概念。</p><h1 id="3e990d98-b319-80ba-b9e3-ee8bc3dd11a2" class="" dir="auto"><strong>四、高鐵的顏色代碼</strong></h1><p id="3e990d98-b319-80ec-9ce9-e192176f085e" class="" dir="auto">⚠️ 這裡要特別注意：</p><p id="3e990d98-b319-80bf-897a-d7950c15f0c9" class="" dir="auto">台灣高鐵官方公開的品牌資料<strong>沒有完整公開所有 HEX／RGB／CMYK／Pantone 標準值</strong>。</p><p id="3e990d98-b319-8039-96f3-dddcba775412" class="" dir="auto">網路上可以找到一些設計資料使用的顏色取樣，例如：</p><table id="3e990d98-b319-8094-b8e3-d69c4fbeb907" class="simple-table" dir="ltr"><tbody><tr id="3e990d98-b319-8064-a04b-c8ae7779c893" dir="ltr"><td id="nF?u" class=""><strong>顏色</strong></td><td id="z}[&lt;" class=""><strong>近似色碼</strong></td><td id="Zf:L" class=""><strong>備註</strong></td></tr><tr id="3e990d98-b319-8053-8aab-ea0295bb6ffc" dir="ltr"><td id="nF?u" class="">🟧 橘色</td><td id="z}[&lt;" class="">#DB5325</td><td id="Zf:L" class="">網路取樣，非官方完整色票</td></tr><tr id="3e990d98-b319-8053-a0fc-e0348a62342a" dir="ltr"><td id="nF?u" class="">🩶 灰色</td><td id="z}[&lt;" class="">#938774</td><td id="Zf:L" class="">網路取樣</td></tr><tr id="3e990d98-b319-802c-afe7-fed28b119b7c" dir="ltr"><td id="nF?u" class="">🩶 深灰</td><td id="z}[&lt;" class="">#5A5859</td><td id="Zf:L" class="">網路取樣</td></tr><tr id="3e990d98-b319-80d5-aa39-d98916d516cb" dir="ltr"><td id="nF?u" class="">⬜ 白色</td><td id="z}[&lt;" class="">#FFFFFF</td><td id="Zf:L" class="">一般白色</td></tr></tbody></table><p id="3e990d98-b319-8018-b4c4-e543026a9d56" class="" dir="auto">所以如果放進報告，建議寫：</p><p id="3e990d98-b319-804a-afb9-e673daacf987" class="" dir="auto"><strong>「以下色碼為網路資料取樣之近似值，非台灣高鐵官方公布的完整色彩標準。」</strong></p><p id="3e990d98-b319-8052-8264-d9fcf8de2da7" class="" dir="auto">這樣會比較嚴謹。</p><h1 id="3e990d98-b319-807f-8d28-e0a32dd30a06" class="" dir="auto"><strong>五、高鐵車體的色彩比例</strong></h1><p id="3e990d98-b319-8018-94db-fe61f686cb57" class="" dir="auto">高鐵官方沒有公布「車體各顏色佔幾％」的設計比例，因此下面只能當作<strong>視覺估算</strong>。</p><p id="3e990d98-b319-80eb-8b23-f540ded0ce83" class="" dir="auto"><strong>視覺上可以大約理解成：</strong></p><p id="3e990d98-b319-80b6-8d1a-d5fb81d6c8a0" class="" dir="auto">白色　████████████████████████████████　65–75%</p><p id="3e990d98-b319-8029-969c-c40ffa126efc" class="" dir="auto">灰色　██████████　　　　　　　　　　　20–25%</p><p id="3e990d98-b319-8062-8ed1-d704f5c4f960" class="" dir="auto">橘色　███　　　　　　　　　　　　　　5–10%</p><p id="3e990d98-b319-80f8-9185-dcdbf2e8980d" class="" dir="auto">也就是：</p><p id="3e990d98-b319-8050-94d0-cbc607db1493" class="" dir="auto"><strong>白色為大面積基底 → 灰色建立結構 → 橘色作為視覺焦點</strong></p><p id="3e990d98-b319-80e3-9854-eb355a7ea7eb" class="" dir="auto">這種方式可以讓橘色即使面積不大，也具有很高的辨識度。</p><h1 id="3e990d98-b319-805b-82f2-de99253e19d5" class="" dir="auto"><strong>六、這和「60／30／10 配色法」有關嗎？</strong></h1><p id="3e990d98-b319-80aa-8579-cd1c9cd937d6" class="" dir="auto">可以拿來作為<strong>設計分析工具</strong>，但不能說這是高鐵官方採用的比例。</p><p id="3e990d98-b319-80ac-9c31-dad05b6bf72f" class="" dir="auto">一般設計中常用：</p><p id="3e990d98-b319-80f6-b5bc-e500016f454a" class="" dir="auto"><strong>60% 主色＋30% 輔助色＋10% 強調色</strong></p><p id="3e990d98-b319-802d-a7c0-fefdae122051" class="" dir="auto">如果套用到「橘＋灰＋白」這種配色，可以想像成：</p><p id="3e990d98-b319-80ec-9f2d-cc1f239ddd28" class="" dir="auto">白色 60%　████████████████████████</p><p id="3e990d98-b319-8017-9aca-f278f250beed" class="" dir="auto">灰色 30%　████████████</p><p id="3e990d98-b319-8093-a46a-ffb79b45407d" class="" dir="auto">橘色 10%　████</p><p id="3e990d98-b319-8006-a2c0-d6619ac7a2f7" class="" dir="auto">這不是高鐵官方比例，而是一個可以幫助理解：</p><p id="3e990d98-b319-802e-900e-ce985bf5a137" class="" dir="auto"><strong>為什麼橘色不用很多，卻仍然很有存在感。</strong></p><h1 id="3e990d98-b319-80b2-a4b4-c57535e49236" class="" dir="auto"><strong>七、為什麼高鐵月台警示線使用黃色？</strong></h1><p id="3e990d98-b319-8033-8b40-d9f2f310a29e" class="" dir="auto">這裡有一個很有趣的地方：</p><p id="3e990d98-b319-8047-81c7-e4c643af835a" class="" dir="auto"><strong>品牌使用橘色，但月台警示線使用黃色。</strong></p><p id="3e990d98-b319-803b-8827-c5dde4157591" class="" dir="auto">官方確實有使用黃色作為月台邊緣的警示線。</p><p id="3e990d98-b319-807e-81f8-d8f1f41c20c9" class="" dir="auto">但目前沒有找到高鐵官方明確表示：</p><p id="3e990d98-b319-80f6-9b7e-fe93e3b56bf0" class="" dir="auto">「因為品牌已經使用橘色，所以警示線刻意改用黃色。」</p><p id="3e990d98-b319-80e9-b1ae-dabf3f643825" class="" dir="auto">因此比較適合把它當作<strong>設計上的推論</strong>，而不是官方原因。</p><p id="3e990d98-b319-8046-91b3-c2220bfe3efa" class="" dir="auto"><strong>可以這樣理解：</strong></p><p id="3e990d98-b319-80dc-83d3-ce8a8a242bc6" class="" dir="auto">🟧 橘色 → 品牌辨識</p><p id="3e990d98-b319-8043-878c-df91edde5f0c" class="" dir="auto">🟡 黃色 → 安全警示</p><p id="3e990d98-b319-8080-8ec9-ecfdd9adf700" class="" dir="auto">兩者功能不同，也可以避免品牌色與警示系統混在一起。</p><p id="3e990d98-b319-8063-a9c3-ff57017eacc2" class="" dir="auto">這其實也是一個很適合放進報告的觀察：</p><p id="3e990d98-b319-80e0-b58e-d9a6763108bd" class="" dir="auto"><strong>同樣都是暖色，高鐵把橘色留給品牌識別，把黃色用於警示功能。</strong></p><h1 id="3e990d98-b319-807c-954c-d8476134dfbd" class="" dir="auto"><strong>八、為什麼高鐵車廂裡會出現綠色？</strong></h1><p id="3e990d98-b319-80ac-aa66-d98cd533d7c5" class="" dir="auto">這裡要把「品牌色」和「環境配色」分開。</p><p id="3e990d98-b319-80d3-97b7-f6bfcf9ada66" class="" dir="auto">高鐵的核心品牌色仍然是：</p><p id="3e990d98-b319-806b-ad76-d18896a40f4e" class="" dir="auto"><strong>橘色＋兩階灰色</strong></p><p id="3e990d98-b319-808b-844f-c9f0ce30532c" class="" dir="auto">車廂座椅、內裝出現的綠色／藍綠色，並不代表綠色也是高鐵的主要品牌識別色。</p><p id="3e990d98-b319-8075-806f-cdb8bca842df" class="" dir="auto">它比較偏向：</p><p id="3e990d98-b319-804c-9b37-e238e2f5620a" class="" dir="auto"><strong>空間設計／乘坐體驗的配色。</strong></p><h1 id="3e990d98-b319-801c-9ce7-efcc8df26841" class="" dir="auto"><strong>綠色可以帶來什麼？</strong></h1><p id="3e990d98-b319-803b-9941-e0d06103565f" class="" dir="auto">相較於灰色的：</p><p id="3e990d98-b319-806a-a521-fd6e26031d3a" class="" dir="auto">科技、理性、金屬感</p><p id="3e990d98-b319-80f8-a01e-e6bd1f499896" class="" dir="auto">綠色可以增加：</p><ul id="3e990d98-b319-800d-a1d7-dedd61c93a81" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然感</li></ul><ul id="3e990d98-b319-8074-a493-d82aa7bb97bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">舒適感</li></ul><ul id="3e990d98-b319-80c0-b66c-f4766bd7d47f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活力</li></ul><ul id="3e990d98-b319-80f4-9f13-eb62a58529ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">親和感</li></ul><ul id="3e990d98-b319-80ba-9113-d825882cfe2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人性化</li></ul><p id="3e990d98-b319-80f8-b110-ccb474e8ee25" class="" dir="auto">因此可以避免整個車廂都是灰、白色後顯得過度冰冷。</p><h1 id="3e990d98-b319-808c-9c0f-f37fff390bef" class="" dir="auto"><strong>九、橘＋灰＋綠為什麼仍然可以有「現代感」？</strong></h1><p id="3e990d98-b319-80dd-ae68-e01054d9dab1" class="" dir="auto">「現代」其實不是某一個特定顏色造成的。</p><p id="3e990d98-b319-80c4-a1b8-d9ff64f2b220" class="" dir="auto">而是：</p><p id="3e990d98-b319-8011-ad21-fab84fae2cd2" class="" dir="auto"><strong>顏色＋明度＋彩度＋比例＋材質＋線條</strong></p><p id="3e990d98-b319-80b0-903b-fa3edd4861d6" class="" dir="auto">共同形成的。</p><p id="3e990d98-b319-8019-a891-d5ca40e19670" class="" dir="auto"><strong>高鐵可以理解成：</strong></p><p id="3e990d98-b319-8074-8b41-d829e73ef4c0" class="" dir="auto">灰色</p><p id="3e990d98-b319-801d-bcbc-fc866a6a8722" class="" dir="auto">↓</p><p id="3e990d98-b319-80f9-94df-f81161731492" class="" dir="auto">低彩度、理性、科技、金屬</p><p id="3e990d98-b319-80b5-8f93-f48cefe7c18d" class="" dir="auto">橘色</p><p id="3e990d98-b319-8098-9639-c8e45195bf98" class="" dir="auto">↓</p><p id="3e990d98-b319-8055-9276-cdd81b3b484e" class="" dir="auto">高彩度、活力、品牌辨識</p><p id="3e990d98-b319-80d5-8dd2-d767fb1076fc" class="" dir="auto">綠／藍綠色</p><p id="3e990d98-b319-8057-b505-cf174ad77a97" class="" dir="auto">↓</p><p id="3e990d98-b319-804e-9d0f-fb6b5a9c5dc1" class="" dir="auto">舒適、活力、人性化</p><p id="3e990d98-b319-80e9-b9a3-f35a8188a48a" class="" dir="auto">白色</p><p id="3e990d98-b319-8029-8a86-d517d4ef893c" class="" dir="auto">↓</p><p id="3e990d98-b319-8022-a2de-fb69017abdb4" class="" dir="auto">乾淨、明亮、空間感</p><p id="3e990d98-b319-8038-9e23-c421a8de42d9" class="" dir="auto">四種顏色彼此分工，就不會互相搶戲。</p><h1 id="3e990d98-b319-80a9-a924-e6447455b355" class="" dir="auto"><strong>十、為什麼「橘＋灰＋綠」不會很衝突？</strong></h1><p id="3e990d98-b319-8082-b2a4-e998d376a720" class="" dir="auto">關鍵其實是：</p><p id="3e990d98-b319-80eb-b5a1-eba4e343f73f" class="" dir="auto"><strong>中間有灰、白這些中性色在調和。</strong></p><p id="3e990d98-b319-80b2-8cd4-e98bbb2b3884" class="" dir="auto">如果直接：</p><p id="3e990d98-b319-806a-916f-e7eb981e58e2" class="" dir="auto">🟧 橘 ＋ 🟢 綠</p><p id="3e990d98-b319-80c5-a169-ea91d9d338b8" class="" dir="auto">兩個高彩度顏色大面積放在一起，確實可能比較強烈。</p><p id="3e990d98-b319-805a-8543-cd35c9cb01a9" class="" dir="auto">但如果變成：</p><p id="3e990d98-b319-8037-a478-ccf071245d14" class="" dir="auto"><strong>灰／白為大面積基底 → 橘色小面積強調 → 綠色出現在座椅或內裝</strong></p><p id="3e990d98-b319-8044-90cf-fbb41fad41d7" class="" dir="auto">整體就會穩定很多。</p><p id="3e990d98-b319-8040-b4ce-c739f95672ba" class="" dir="auto">可以想成：</p><p id="3e990d98-b319-80a3-8c27-c707e0af1ca3" class="" dir="auto">白／灰</p><p id="3e990d98-b319-8083-9412-fb6208d929f4" class="" dir="auto">━━━━━━━━━━━━━━━━</p><p id="3e990d98-b319-809e-86cd-e2c36fc9558e" class="" dir="auto">━━━━━━━━━━━━━━━━</p><p id="3e990d98-b319-80cb-87b6-dce594000bac" class="" dir="auto">🟧</p><p id="3e990d98-b319-8062-af77-d17600332c76" class="" dir="auto">━━━━━━━━━━━━━━━━</p><p id="3e990d98-b319-8016-8678-c51114a4153b" class="" dir="auto">🟢</p><p id="3e990d98-b319-80aa-ac17-f36cdde90f68" class="" dir="auto">也就是：</p><p id="3e990d98-b319-8029-a1f0-e5b07da10e89" class="" dir="auto"><strong>中性色穩定整體，暖色負責辨識，冷／自然色負責舒適。</strong></p><h1 id="3e990d98-b319-809f-9052-f6b86da10997" class="" dir="auto"><strong>十一、「橘＋灰＋白」為什麼容易讓人感覺現代？</strong></h1><p id="3e990d98-b319-8091-8cb5-e704e8f1e0fb" class="" dir="auto">可以整理成一個很簡單的公式：</p><p id="3e990d98-b319-804d-b0e4-f20f34e8d06f" class="" dir="auto"><strong>現代感 ≈ 低彩度基底＋清楚的明度層次＋少量高彩度強調色</strong></p><p id="3e990d98-b319-8097-afa7-f0f0b5ae6a33" class="" dir="auto">例如：</p><p id="3e990d98-b319-808c-a231-da39eaa69b76" class="" dir="auto"><strong>灰色</strong></p><p id="3e990d98-b319-80e1-b70f-feb365c42629" class="" dir="auto">→ 科技、理性、結構</p><p id="3e990d98-b319-808f-80e1-e70e5efde2e2" class="" dir="auto"><strong>白色</strong></p><p id="3e990d98-b319-8034-b39d-c72d9e391755" class="" dir="auto">→ 簡潔、留白、空間</p><p id="3e990d98-b319-80c1-bff4-e3e08b8cec40" class="" dir="auto"><strong>橘色</strong></p><p id="3e990d98-b319-80c3-a355-f246f36230ac" class="" dir="auto">→ 活力、未來、視覺焦點</p><p id="3e990d98-b319-808c-aaea-dd006a4b0b5c" class="" dir="auto">所以它不是單純「三個顏色很好看」，而是：</p><p id="3e990d98-b319-8030-963e-d5b16a588261" class="" dir="auto"><strong>每個顏色都有自己的功能。</strong></p><h1 id="3e990d98-b319-800d-9443-df393e3169ff" class="" dir="auto"><strong>十二、生活中還有哪些「橘＋灰＋白」的案例？</strong></h1><p id="3e990d98-b319-8066-b0b2-f8d083b51a78" class="" dir="auto">這個配色其實不只出現在高鐵。</p><h1 id="3e990d98-b319-800a-b4f5-ca1a56b8b9bb" class="" dir="auto"><strong>① 小米 Xiaomi 📱</strong></h1><p id="3e990d98-b319-805d-b8d0-fb96200f6d0c" class="" dir="auto">小米的品牌設計中也可以看到：</p><p id="3e990d98-b319-8014-a5aa-e16f36f3eacc" class="" dir="auto"><strong>橘色作為辨識色＋黑／白／灰作為中性色</strong></p><p id="3e990d98-b319-801f-b788-eafc873304d7" class="" dir="auto">其設計邏輯和高鐵有一些相似：</p><ul id="3e990d98-b319-807e-acd4-d349931204bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">橘色 → 品牌辨識、活力</li></ul><ul id="3e990d98-b319-807b-ab8a-f448abd0ab53" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑／灰 → 科技感</li></ul><ul id="3e990d98-b319-80ae-a58e-d12f3f992000" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白色 → 簡潔、現代</li></ul><p id="3e990d98-b319-80d8-a754-fb64502bfecb" class="" dir="auto">但要注意：</p><p id="3e990d98-b319-805b-9e80-deae9e2d7f65" class="" dir="auto"><strong>小米不是完全固定的「橘＋灰＋白」三色品牌。</strong></p><p id="3e990d98-b319-803f-9b81-d5b2967c7b37" class="" dir="auto">比較適合拿來當作「相似設計邏輯」的案例。</p><h1 id="3e990d98-b319-802f-8d3e-e90ec48d01ee" class="" dir="auto"><strong>② Manchester Metrolink 🚋</strong></h1><p id="3e990d98-b319-8093-a912-faa469e6817f" class="" dir="auto">英國 Manchester Metrolink 的歷史車體識別也曾使用：</p><p id="3e990d98-b319-804a-993f-fe8a407316d3" class="" dir="auto"><strong>淺灰車體＋橘色識別元素</strong></p><p id="3e990d98-b319-809e-bdc1-e899eac7cd12" class="" dir="auto">這和高鐵的「灰色大面積＋橘色強調」非常接近。</p><p id="3e990d98-b319-809b-b784-ce77bbed37af" class="" dir="auto">所以可以拿來當：</p><p id="3e990d98-b319-80bc-93e4-e7c40683e15a" class="" dir="auto"><strong>交通工具中的相似配色案例。</strong></p><h1 id="3e990d98-b319-803a-ab1f-e07c1df2eb37" class="" dir="auto"><strong>③ 科技產品與介面</strong></h1><p id="3e990d98-b319-808f-b6e2-e9276ddbab6b" class="" dir="auto">橘色＋灰／黑／白也很常出現在：</p><ul id="3e990d98-b319-803b-9183-e9976790013f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">科技品牌</li></ul><ul id="3e990d98-b319-801a-a02b-c6de1ed0edf5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">軟體介面</li></ul><ul id="3e990d98-b319-8055-8e45-d182bda4ec77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">工業產品</li></ul><ul id="3e990d98-b319-80cb-90c1-c203512a0162" class="bulleted-list" dir="auto"><li style="list-style-type:disc">電子產品</li></ul><ul id="3e990d98-b319-80ba-bf83-e69651918b5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">運輸系統</li></ul><ul id="3e990d98-b319-80b5-910a-cfafde9d833d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">工業設計</li></ul><p id="3e990d98-b319-8013-9a94-dff7ce2b0bd7" class="" dir="auto">因為這種配色很容易形成：</p><p id="3e990d98-b319-8044-a3ee-d0142675fd35" class="" dir="auto"><strong>理性基底＋活力焦點</strong></p><p id="3e990d98-b319-8075-800f-cac2a269562b" class="" dir="auto">的視覺關係。</p><h1 id="3e990d98-b319-8016-8266-df7ae77a2917" class="" dir="auto"><strong>十三、這套配色最值得注意的設計邏輯</strong></h1><p id="3e990d98-b319-803e-b197-d84e48cba02d" class="" dir="auto">如果要把今天討論的東西濃縮成一句話，我會整理成：</p><p id="3e990d98-b319-80f7-85ff-f3173961e261" class="" dir="auto"><strong>「灰色負責科技與穩定，白色提供乾淨與空間，橘色負責活力與辨識；三者透過比例控制，共同形成現代、明亮又具有交通科技感的視覺形象。」</strong></p><h1 id="3e990d98-b319-8053-93c5-f3290be04d57" class="" dir="auto"><strong>最後可以記成這張「色彩功能表」</strong></h1><table id="3e990d98-b319-800d-8fa8-e2a7c163b9f8" class="simple-table" dir="ltr"><tbody><tr id="3e990d98-b319-8032-b88c-ebbab44c9ae9" dir="ltr"><td id="v~zW" class=""><strong>顏色</strong></td><td id="b`fH" class=""><strong>色彩角色</strong></td><td id="\Bmo" class=""><strong>帶來的感覺</strong></td><td id="z&lt;pj" class=""><strong>在高鐵中的功能</strong></td></tr><tr id="3e990d98-b319-8023-abd4-c5abf7ec2739" dir="ltr"><td id="v~zW" class="">🟧 橘色</td><td id="b`fH" class="">強調色</td><td id="\Bmo" class="">活力、樂觀、未來</td><td id="z&lt;pj" class="">品牌辨識</td></tr><tr id="3e990d98-b319-8056-bdf4-e683f47a7aef" dir="ltr"><td id="v~zW" class="">🩶 灰色</td><td id="b`fH" class="">輔助色</td><td id="\Bmo" class="">科技、理性、穩定</td><td id="z&lt;pj" class="">車體結構、科技感</td></tr><tr id="3e990d98-b319-8077-88ac-d2b9f1a8838b" dir="ltr"><td id="v~zW" class="">⬜ 白色</td><td id="b`fH" class="">基底色</td><td id="\Bmo" class="">乾淨、明亮、空間</td><td id="z&lt;pj" class="">車體、留白</td></tr><tr id="3e990d98-b319-80ed-938b-cae1d4c2fda1" dir="ltr"><td id="v~zW" class="">🟢 綠／藍綠</td><td id="b`fH" class="">空間色</td><td id="\Bmo" class="">舒適、自然、活力</td><td id="z&lt;pj" class="">車廂內裝</td></tr><tr id="3e990d98-b319-8042-b18a-f6f9b90f6e54" dir="ltr"><td id="v~zW" class="">🟡 黃色</td><td id="b`fH" class="">警示色</td><td id="\Bmo" class="">醒目、注意</td><td id="z&lt;pj" class="">月台安全警示</td></tr></tbody></table><p id="3e990d98-b319-8081-a48c-da2a9de7638a" class="" dir="auto"><strong>最核心的觀念：</strong></p><p id="3e990d98-b319-8072-baeb-c84cc27cefac" class="" dir="auto"><strong>不要只看「用了什麼顏色」，而要看「每個顏色被安排在哪裡、佔多少比例、負責什麼功能」。</strong></p><p id="3e990d98-b319-802d-b210-dc73d6f00fe5" class="" dir="auto">這其實就是這次高鐵案例最值得拿來做<strong>視覺傳達設計分析</strong>的地方。</p><p id="3e990d98-b319-809b-9523-c6e8b2aca194" class="" dir="auto">圖卡🖼️：</p><figure id="3e990d98-b319-8074-a4c2-f0e2ab4751d8" class="image" data-notion-image="3ADADEEC-5A6F-4AEF-B1C6-677CF25D2ABC.png" dir="ltr"><a href="3ADADEEC-5A6F-4AEF-B1C6-677CF25D2ABC.png"><img style="width:600px" src="3ADADEEC-5A6F-4AEF-B1C6-677CF25D2ABC.png"/></a></figure><p id="3e990d98-b319-80f3-bc76-c43056b0a2bc" class="" dir="auto">—————————</p><h1 id="3ea90d98-b319-8042-9f7d-eee884f40c8f" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">文鼎新黑體研究筆記</mark></h1><p id="3ea90d98-b319-8085-94e1-d4b6f27b3950" class="" dir="auto">連結🔗：</p><p id="3ea90d98-b319-8079-84c9-c9bd7b2fd594" class="" dir="auto"><a href="https://chatgpt.com/share/6abb043b-79cc-83e8-8a2a-877b51df0e0c">https://chatgpt.com/share/6abb043b-79cc-83e8-8a2a-877b51df0e0c</a></p><h2 id="3ea90d98-b319-8048-916c-feb7704c91cf" class="" dir="auto">一、先理解：什麼是「黑體」？</h2><p id="3ea90d98-b319-80b2-bec1-e7f23676bddc" class="" dir="auto">「黑體」不是某一個特定字型的名字，而是一大類中文字體的風格。</p><p id="3ea90d98-b319-809b-a212-d831c93e14c4" class="" dir="auto">黑體常見的視覺特徵包括：</p><ul id="3ea90d98-b319-8013-b80e-e4f8ec56bc52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">沒有明體／宋體明顯的襯線</li></ul><ul id="3ea90d98-b319-80ec-8fc0-f1612d6a41f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫相對均勻</li></ul><ul id="3ea90d98-b319-8036-ab6d-def1a390a0a2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">結構簡潔、直接</li></ul><ul id="3ea90d98-b319-8088-b0b4-e6e45313918e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字形辨識度高</li></ul><ul id="3ea90d98-b319-8071-ac9c-c519b052a94c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合標題、導視、介面、廣告等資訊性用途</li></ul><ul id="3ea90d98-b319-8088-ac71-e20a0dc2e705" class="bulleted-list" dir="auto"><li style="list-style-type:disc">容易產生現代、理性、科技、俐落的視覺感受</li></ul><p id="3ea90d98-b319-809e-af79-dc544bc91d55" class="" dir="auto">因此：</p><blockquote id="3ea90d98-b319-8099-b826-cffec28f120d" class="" dir="auto"><strong>「黑體」＝字體類型，而不是某一個特定字型。</strong></blockquote><p id="3ea90d98-b319-8016-b3b2-da98695f3eeb" class="" dir="auto">就像「車」是一個大分類，而不是某一台特定的車。</p><hr id="3ea90d98-b319-807f-ad03-ccfbe3da7e86" dir="auto"/><h1 id="3ea90d98-b319-8050-babb-d870218d9d94" class="" dir="auto">二、「文鼎」到底是什麼？</h1><p id="3ea90d98-b319-8011-9851-e74ba5eae51d" class="" dir="auto">「文鼎」不是黑體的一種分類。</p><p id="3ea90d98-b319-8016-a26e-f5e93723bcee" class="" dir="auto"><strong>文鼎是字型品牌／字型開發者的名稱。</strong></p><p id="3ea90d98-b319-806f-9c26-c98082f50d65" class="" dir="auto">因此看到：</p><blockquote id="3ea90d98-b319-80f8-b1c3-eef1d931617d" class="" dir="auto">文鼎新粗黑</blockquote><p id="3ea90d98-b319-8008-8193-f992000a31c7" class="" dir="auto">可以拆成：</p><ul id="3ea90d98-b319-80ca-87e6-c3fafbd8b6f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>文鼎</strong> → 字型品牌</li></ul><ul id="3ea90d98-b319-8065-bf92-f211833f4568" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>新黑</strong> → 字體家族／設計風格</li></ul><ul id="3ea90d98-b319-805c-ae46-f1f8929b08fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>粗</strong> → 字重</li></ul><p id="3ea90d98-b319-80e1-97a9-f33b77681b2b" class="" dir="auto">所以「文鼎新粗黑」是一個更具體的字型名稱，而「黑體」是更大的類別。</p><p id="3ea90d98-b319-80d5-9295-e9a1f201d31f" class="" dir="auto">可以簡單理解成：</p><blockquote id="3ea90d98-b319-8019-9eb7-f2d0d164f90f" class="" dir="auto">黑體 → 大分類<p id="3ea90d98-b319-80ef-b246-c8305ec76b17" class="" dir="auto">文鼎新黑體 → 一個字體家族</p><p id="3ea90d98-b319-8030-af66-dd824f1a5d34" class="" dir="auto">文鼎新粗黑 → 這個家族中的較粗字重</p></blockquote><hr id="3ea90d98-b319-80be-aa04-db747cfeca5e" dir="auto"/><h1 id="3ea90d98-b319-8029-bcb4-fd2a5efc51ed" class="" dir="auto">三、文鼎新黑體有什麼特色？</h1><p id="3ea90d98-b319-8086-9c0d-d76db823145a" class="" dir="auto">文鼎的新黑體系列並不是單純把傳統黑體「加粗」。</p><p id="3ea90d98-b319-8017-9cb0-cea2232a4c71" class="" dir="auto">它的設計帶有一些較柔和的特徵。</p><p id="3ea90d98-b319-80c1-aa99-eb14bb065fab" class="" dir="auto">其中值得注意的是：</p><ul id="3ea90d98-b319-807a-8e45-e0615da9f785" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字腔較飽滿</li></ul><ul id="3ea90d98-b319-8007-b9a0-dce17c2a14fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫結構簡潔</li></ul><ul id="3ea90d98-b319-808e-b910-e43e058bb4cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">部分轉折較圓潤</li></ul><ul id="3ea90d98-b319-80c4-a74a-ef2e4ef3c10d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體具有黑體的清楚與直接</li></ul><ul id="3ea90d98-b319-80c5-b475-e42fb07482a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">同時帶有一些圓體式的柔和感</li></ul><p id="3ea90d98-b319-80dc-b5bc-c6f71b1b2b22" class="" dir="auto">因此可以把它理解成：</p><blockquote id="3ea90d98-b319-8032-bfd0-d0aa86f77a84" class="" dir="auto"><strong>黑體的骨架 + 比較柔和、飽滿的造型特徵</strong></blockquote><p id="3ea90d98-b319-80f2-b86e-f5890ae55d98" class="" dir="auto">這也是它和一些比較機械、方正的黑體之間可以觀察到的差異。</p><p id="3ea90d98-b319-8016-8fcb-dff544bfb4be" class="" dir="auto">文鼎的字體資料也顯示，其不同黑體家族會針對字面、字腔、比例及螢幕閱讀等需求進行不同設計。例如文鼎書苑黑體就強調「字面飽滿、大字腔、寬扁型」等設計特徵。</p><h1 id="3ea90d98-b319-80f2-b2da-d81d4be2a946" class="" dir="auto">四、文鼎新粗黑與其他黑體的比較</h1><h2 id="3ea90d98-b319-80e1-8a30-e09d5f365a00" class="" dir="auto">1. 文鼎新粗黑</h2><p id="3ea90d98-b319-8046-a171-c225b5273917" class="" dir="auto">視覺特徵：</p><ul id="3ea90d98-b319-808d-ac77-f67ea5533262" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字重較厚</li></ul><ul id="3ea90d98-b319-80f5-80be-df00b4566de2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字面較有份量</li></ul><ul id="3ea90d98-b319-80f4-bb3a-c7b8114f18a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字腔較飽滿</li></ul><ul id="3ea90d98-b319-8089-8249-c2be114ef9af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">轉折具有一定柔和感</li></ul><ul id="3ea90d98-b319-804d-935d-fafed092cca9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑體的理性與圓潤感並存</li></ul><p id="3ea90d98-b319-8051-b40f-d9faa16e564e" class="" dir="auto">整體感覺：</p><blockquote id="3ea90d98-b319-8031-9dbc-f83155ca53f7" class="" dir="auto">厚實、飽滿、現代、具有個性</blockquote><p id="3ea90d98-b319-808f-a634-d396e0c28b57" class="" dir="auto">適合：</p><ul id="3ea90d98-b319-8047-a720-e6fe480058e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標題</li></ul><ul id="3ea90d98-b319-8047-b3b1-fd72faccaa82" class="bulleted-list" dir="auto"><li style="list-style-type:disc">導視</li></ul><ul id="3ea90d98-b319-80e0-9342-f1240b5b2ec6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">廣告</li></ul><ul id="3ea90d98-b319-8085-8741-c07bd7b03349" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡報</li></ul><ul id="3ea90d98-b319-80ff-b879-c52e13af3051" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌識別</li></ul><ul id="3ea90d98-b319-8034-a816-ce765ff9b1e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">需要較強視覺存在感的文字</li></ul><hr id="3ea90d98-b319-80d5-aac6-f8b9d80f9dcb" dir="auto"/><h2 id="3ea90d98-b319-8089-9607-d03a73f92ec7" class="" dir="auto">2. 思源黑體</h2><p id="3ea90d98-b319-8028-8cae-d9917ca055f6" class="" dir="auto">思源黑體（Source Han Sans）是 Adobe 與 Google 等合作發展的泛 CJK 字體家族。</p><p id="3ea90d98-b319-8051-93ae-fe32bf6320a6" class="" dir="auto">它的重要特色之一是支援：</p><ul id="3ea90d98-b319-80e5-8146-fbc67ed0b7aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">繁體中文</li></ul><ul id="3ea90d98-b319-80bb-9d7c-d025d69f2fef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡體中文</li></ul><ul id="3ea90d98-b319-8044-8702-f4b14da3cc4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日文</li></ul><ul id="3ea90d98-b319-80ab-b7d6-c52d028f0343" class="bulleted-list" dir="auto"><li style="list-style-type:disc">韓文</li></ul><ul id="3ea90d98-b319-8099-9df0-f866e5639bc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">拉丁字母</li></ul><ul id="3ea90d98-b319-809b-8294-e34c074562cc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數字及標點</li></ul><p id="3ea90d98-b319-805a-9471-d183c2d19eff" class="" dir="auto">因此它特別適合需要多語言整合的設計。</p><p id="3ea90d98-b319-8087-9f59-f757e3fcd775" class="" dir="auto">思源黑體具有多種字重，可以從較細一路到較粗，因此不能單純說「思源黑體比較細」或「文鼎一定比較粗」。</p><p id="3ea90d98-b319-8096-92a1-d242bede24b3" class="" dir="auto">真正比較時，應該使用相近的字重。</p><p id="3ea90d98-b319-80c5-b1e9-e24b82d5071c" class="" dir="auto">整體視覺感受：</p><blockquote id="3ea90d98-b319-80e3-a2cb-df1b8f3831e6" class="" dir="auto">中性、現代、理性、系統化、國際化</blockquote><hr id="3ea90d98-b319-8005-9cf3-fe98b49cba3f" dir="auto"/><h2 id="3ea90d98-b319-8001-a709-e2a204240a90" class="" dir="auto">3. 微軟正黑體</h2><p id="3ea90d98-b319-80b7-bde8-e549a8f09fdb" class="" dir="auto">微軟正黑體（Microsoft JhengHei）是 Microsoft 的繁體中文介面字體之一。</p><p id="3ea90d98-b319-80b3-8b3b-e14dd4d47243" class="" dir="auto">整體特徵偏向：</p><ul id="3ea90d98-b319-806e-88a5-d15ac71fd2a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清楚</li></ul><ul id="3ea90d98-b319-80b7-bf8c-fc93cc42cd37" class="bulleted-list" dir="auto"><li style="list-style-type:disc">穩定</li></ul><ul id="3ea90d98-b319-800b-abec-ec1a948a9a7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">規整</li></ul><ul id="3ea90d98-b319-8073-a788-e5734ccd7af0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中性</li></ul><ul id="3ea90d98-b319-80d4-8c49-eaa281499bd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">資訊性</li></ul><p id="3ea90d98-b319-80fb-b738-e9797795b81f" class="" dir="auto">因此給人的感覺比較接近：</p><blockquote id="3ea90d98-b319-804f-9d72-cf54873cd849" class="" dir="auto">「讓使用者快速看懂資訊」</blockquote><p id="3ea90d98-b319-804d-8dfd-ccf28099701f" class="" dir="auto">而不是強調非常鮮明的字體個性。</p><hr id="3ea90d98-b319-80d8-b706-fae38da9ceb0" dir="auto"/><h1 id="3ea90d98-b319-8045-8abe-ecee18a8f2ba" class="" dir="auto">五、三種字體的簡單比較</h1><table id="3ea90d98-b319-803d-91af-fb59b3d46a60" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3ea90d98-b319-80da-9d81-c1c01f570d48" dir="ltr"><th id="s_pT" class="simple-table-header-color simple-table-header">特徵</th><th id="MrGG" class="simple-table-header-color simple-table-header">文鼎新粗黑</th><th id="Fx`L" class="simple-table-header-color simple-table-header">思源黑體</th><th id="Y@E^" class="simple-table-header-color simple-table-header">微軟正黑體</th></tr></thead><tbody><tr id="3ea90d98-b319-80f0-bf95-cd46d0992b73" dir="ltr"><td id="s_pT" class="">類型</td><td id="MrGG" class="">黑體</td><td id="Fx`L" class="">黑體／Sans-serif</td><td id="Y@E^" class="">黑體／Sans-serif</td></tr><tr id="3ea90d98-b319-8053-8928-e7ca921feefb" dir="ltr"><td id="s_pT" class="">字重</td><td id="MrGG" class="">可有不同字重；「粗黑」屬較粗字重</td><td id="Fx`L" class="">有多種字重</td><td id="Y@E^" class="">有不同字重</td></tr><tr id="3ea90d98-b319-80bd-b126-d575e72560bb" dir="ltr"><td id="s_pT" class="">整體感覺</td><td id="MrGG" class="">厚實、飽滿、略柔和</td><td id="Fx`L" class="">中性、現代、系統化</td><td id="Y@E^" class="">清楚、穩定、熟悉</td></tr><tr id="3ea90d98-b319-80ce-b5ea-c0e848a9f172" dir="ltr"><td id="s_pT" class="">字形個性</td><td id="MrGG" class="">較明顯</td><td id="Fx`L" class="">較中性</td><td id="Y@E^" class="">較中性</td></tr><tr id="3ea90d98-b319-8085-8530-c8f8f3d68256" dir="ltr"><td id="s_pT" class="">字腔</td><td id="MrGG" class="">飽滿</td><td id="Fx`L" class="">清楚、均衡</td><td id="Y@E^" class="">清楚、均衡</td></tr><tr id="3ea90d98-b319-8088-9004-fee612b019ef" dir="ltr"><td id="s_pT" class="">轉折</td><td id="MrGG" class="">可觀察到較柔和的處理</td><td id="Fx`L" class="">較規整</td><td id="Y@E^" class="">較規整</td></tr><tr id="3ea90d98-b319-8089-aabb-f0ea39ff0685" dir="ltr"><td id="s_pT" class="">適合情境</td><td id="MrGG" class="">標題、導視、品牌</td><td id="Fx`L" class="">多語言、介面、資訊</td><td id="Y@E^" class="">系統介面、文件、資訊</td></tr><tr id="3ea90d98-b319-80c3-ac78-cc4d9d0eea56" dir="ltr"><td id="s_pT" class="">品牌個性感</td><td id="MrGG" class="">較明顯</td><td id="Fx`L" class="">中性</td><td id="Y@E^" class="">中性</td></tr></tbody></table><blockquote id="3ea90d98-b319-8084-85a2-f740be5b8a50" class="" dir="auto">注意：這張表是在比較「設計傾向」，不是在評價哪一款比較好。</blockquote><hr id="3ea90d98-b319-80c0-b937-ec447b3b94c7" dir="auto"/><h1 id="3ea90d98-b319-8063-91b0-ca9995e811c2" class="" dir="auto">六、為什麼高鐵的文字看起來很像這種黑體？</h1><p id="3ea90d98-b319-80a2-b1e8-cf29143fe6aa" class="" dir="auto">在高鐵站內，可以看到大量的：</p><ul id="3ea90d98-b319-80c3-9ae7-f45d8a9f3365" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中文</li></ul><ul id="3ea90d98-b319-8086-85a8-f36e2083ef83" class="bulleted-list" dir="auto"><li style="list-style-type:disc">英文</li></ul><ul id="3ea90d98-b319-8095-8180-c0f353766df6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">韓文</li></ul><ul id="3ea90d98-b319-8072-b182-e9d06d8eb07d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">數字</li></ul><ul id="3ea90d98-b319-809e-8f10-e65a711332bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AED 等資訊</li></ul><p id="3ea90d98-b319-8084-a9d2-ef6e371fd0d8" class="" dir="auto">例如：</p><blockquote id="3ea90d98-b319-80ff-9a6d-d0af3e81e0ad" class="" dir="auto">高雄・左營方向<p id="3ea90d98-b319-80f6-b9f9-d230c1d4d1b7" class="" dir="auto">高雄・左營方面</p><p id="3ea90d98-b319-80ad-9c27-dcc72d8abf36" class="" dir="auto">列車長室</p><p id="3ea90d98-b319-80e9-adc7-d5b68016cb92" class="" dir="auto">AED</p></blockquote><p id="3ea90d98-b319-80f0-b0ac-c3428563df26" class="" dir="auto">這些文字共同呈現出：</p><ul id="3ea90d98-b319-80c2-bf74-e8a2b3ac32f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">無襯線</li></ul><ul id="3ea90d98-b319-80e4-b2cd-dbbd4257a13c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫清楚</li></ul><ul id="3ea90d98-b319-8089-81c6-e3ab49c5dd8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">結構簡潔</li></ul><ul id="3ea90d98-b319-8017-9467-e7a6604c041d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適合遠距離閱讀</li></ul><ul id="3ea90d98-b319-801a-8313-e629c3d620d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">視覺上具有現代感</li></ul><ul id="3ea90d98-b319-8050-9ff4-e23b178c20d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不使用過多裝飾</li></ul><p id="3ea90d98-b319-80fd-bf08-d268c953885d" class="" dir="auto">因此從「字體類型」來看，可以歸入：</p><blockquote id="3ea90d98-b319-8026-9a65-f30224189f15" class="" dir="auto"><strong>現代黑體／無襯線字體的視覺語言</strong></blockquote><hr id="3ea90d98-b319-801f-9d80-fd4e886fb7bf" dir="auto"/><h1 id="3ea90d98-b319-800c-ba03-c9b42c148ab2" class="" dir="auto">七、為什麼黑體適合高鐵？</h1><p id="3ea90d98-b319-80d9-8566-dbb36e9513b5" class="" dir="auto">高鐵站是一個「資訊快速流動」的環境。</p><p id="3ea90d98-b319-80a3-b60b-e3606f8c3d73" class="" dir="auto">使用者可能正在：</p><ul id="3ea90d98-b319-8027-8acc-ea7fe8d7cf03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">找月台</li></ul><ul id="3ea90d98-b319-8013-b8d0-d91080fbf324" class="bulleted-list" dir="auto"><li style="list-style-type:disc">找出口</li></ul><ul id="3ea90d98-b319-8066-ba05-cfddbf61118c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">找車次</li></ul><ul id="3ea90d98-b319-80a6-baa6-e2db1068dfde" class="bulleted-list" dir="auto"><li style="list-style-type:disc">找方向</li></ul><ul id="3ea90d98-b319-80e3-b2bc-d07910a93aba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">找廁所</li></ul><ul id="3ea90d98-b319-8092-91ef-cf8c65653bb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">找電梯</li></ul><ul id="3ea90d98-b319-8040-b6c9-fe91f1c54cef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">找服務設施</li></ul><p id="3ea90d98-b319-80f5-959a-cc51f7daf879" class="" dir="auto">因此字體的重要任務不是「漂亮」，而是：</p><blockquote id="3ea90d98-b319-8046-83e1-dbeac3b9a590" class="" dir="auto"><strong>讓人快速辨識資訊。</strong></blockquote><p id="3ea90d98-b319-808b-ba80-cae0b4899a2e" class="" dir="auto">黑體的簡潔結構可以降低裝飾性筆畫對閱讀的干擾，因此很適合交通導視。</p><p id="3ea90d98-b319-805b-91e5-c5796b724d79" class="" dir="auto">可以把它理解成：</p><blockquote id="3ea90d98-b319-8091-873c-e7c9678e933c" class="" dir="auto"><strong>「看到 → 辨認 → 理解 → 行動」</strong></blockquote><p id="3ea90d98-b319-804e-a6ee-e85cfa48637e" class="" dir="auto">這也是交通導視和一般平面設計很大的不同。</p><hr id="3ea90d98-b319-809e-8cb3-d9f3d1bfdd86" dir="auto"/><h1 id="3ea90d98-b319-8083-a791-d9315f809a51" class="" dir="auto">八、如果換成其他字體，品牌感會怎麼改變？</h1><h2 id="3ea90d98-b319-8040-a29f-ddb3c639b964" class="" dir="auto">如果換成明體／宋體</h2><p id="3ea90d98-b319-802c-954a-f9a878ec3fc6" class="" dir="auto">視覺可能會變得：</p><ul id="3ea90d98-b319-80d6-9714-d6f6f2ddeeec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傳統</li></ul><ul id="3ea90d98-b319-8099-8fd8-fc4adb97f914" class="bulleted-list" dir="auto"><li style="list-style-type:disc">人文</li></ul><ul id="3ea90d98-b319-8063-a55f-fb865646f4db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正式</li></ul><ul id="3ea90d98-b319-800e-bf90-f1c853a436ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">書卷感較強</li></ul><p id="3ea90d98-b319-804c-b11e-fbbc12618253" class="" dir="auto">但會削弱原本交通系統所需要的直接、現代感。</p><hr id="3ea90d98-b319-80b9-8733-e597e432b831" dir="auto"/><h2 id="3ea90d98-b319-80e1-9c27-fad9e535abcf" class="" dir="auto">如果換成圓體</h2><p id="3ea90d98-b319-8082-b6d4-e7876700f38f" class="" dir="auto">視覺可能會變得：</p><ul id="3ea90d98-b319-8041-bdde-ce19550046d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">親切</li></ul><ul id="3ea90d98-b319-80bf-acd8-df68179b6832" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和</li></ul><ul id="3ea90d98-b319-8025-a5c9-ecbf86a67db5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活潑</li></ul><ul id="3ea90d98-b319-804b-b8c7-e914aa436dc5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">具有親和力</li></ul><p id="3ea90d98-b319-8027-bf7b-c45e4691da8d" class="" dir="auto">但可能降低原本高鐵導視系統的理性、俐落感。</p><hr id="3ea90d98-b319-80bb-b121-c48a90768a10" dir="auto"/><h2 id="3ea90d98-b319-8061-a201-d9b9d87cd47e" class="" dir="auto">如果使用較中性的思源黑體</h2><p id="3ea90d98-b319-80f5-ae6b-c20e9a635f66" class="" dir="auto">可能會呈現：</p><ul id="3ea90d98-b319-8071-a603-ea0a991cd95d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">國際化</li></ul><ul id="3ea90d98-b319-8054-aa58-c29835dc5ecd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">系統化</li></ul><ul id="3ea90d98-b319-8035-9f5f-e3699c13f6e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中性</li></ul><ul id="3ea90d98-b319-80d2-a965-f854b1088a3e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多語言協調</li></ul><hr id="3ea90d98-b319-8084-b0fc-fdf0d17cc9f5" dir="auto"/><h2 id="3ea90d98-b319-8074-bb7e-d29f17e75a69" class="" dir="auto">如果使用微軟正黑體</h2><p id="3ea90d98-b319-803a-ac16-de6be377935c" class="" dir="auto">可能會呈現：</p><ul id="3ea90d98-b319-807d-a8d1-fda6d89a1b9b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">穩定</li></ul><ul id="3ea90d98-b319-807c-b9b4-f46e81a73a79" class="bulleted-list" dir="auto"><li style="list-style-type:disc">清楚</li></ul><ul id="3ea90d98-b319-8031-a25e-d4195b7ef7ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">資訊性</li></ul><ul id="3ea90d98-b319-80a5-aa2b-dc58e2a54316" class="bulleted-list" dir="auto"><li style="list-style-type:disc">系統介面感</li></ul><p id="3ea90d98-b319-8014-9247-c68b6532d457" class="" dir="auto">因此：</p><blockquote id="3ea90d98-b319-801f-bf5f-ccc8ae0daf49" class="" dir="auto"><strong>字體不是單純「把文字寫出來」，而是在決定一個品牌的聲音。</strong></blockquote><hr id="3ea90d98-b319-80f9-81f1-ef4f147c2085" dir="auto"/><h1 id="3ea90d98-b319-8067-9bca-d0ab81888047" class="" dir="auto">九、文鼎新粗黑在生活中有哪些應用？</h1><p id="3ea90d98-b319-80fe-86e4-d6a0da54c397" class="" dir="auto">文鼎新黑體系列並不是「交通專用字體」。</p><p id="3ea90d98-b319-8025-aee7-eb64edc84294" class="" dir="auto">文鼎官方資料顯示，相關黑體可以應用於：</p><ul id="3ea90d98-b319-8031-a7cf-ece358d692e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">網頁</li></ul><ul id="3ea90d98-b319-8067-a5d0-df48e4bf04e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡報</li></ul><ul id="3ea90d98-b319-8056-bf7d-d9721ffbb905" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標籤</li></ul><ul id="3ea90d98-b319-8098-908d-d5a5e74f6f31" class="bulleted-list" dir="auto"><li style="list-style-type:disc">影視動態文字</li></ul><ul id="3ea90d98-b319-803f-8865-e38bd9776c8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">報紙</li></ul><ul id="3ea90d98-b319-80d8-ac06-c51b5889fa4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">書籍</li></ul><ul id="3ea90d98-b319-80d9-98f8-d00228fda934" class="bulleted-list" dir="auto"><li style="list-style-type:disc">雜誌標題</li></ul><ul id="3ea90d98-b319-80c5-9cba-caf44412fc0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他資訊設計</li></ul><p id="3ea90d98-b319-806d-890f-eab5f381dc79" class="" dir="auto">因此它可以跨越不同媒介使用。</p><hr id="3ea90d98-b319-8025-a0cd-e12572a57fcf" dir="auto"/><h1 id="3ea90d98-b319-80b8-a8e0-c44df97eb373" class="" dir="auto">十、可以拿來比較的公共環境案例</h1><h2 id="3ea90d98-b319-8061-b672-ce73230c961b" class="" dir="auto">1. 台灣高鐵</h2><p id="3ea90d98-b319-80aa-8c2c-c473b4a75be5" class="" dir="auto">可以觀察：</p><ul id="3ea90d98-b319-800f-9a84-fbc6ed956d8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">交通導視</li></ul><ul id="3ea90d98-b319-8024-a486-fbe865c224cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">月台資訊</li></ul><ul id="3ea90d98-b319-80ef-a2c6-d5840ccc6456" class="bulleted-list" dir="auto"><li style="list-style-type:disc">方向資訊</li></ul><ul id="3ea90d98-b319-8080-be81-e4d95ec80df1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">設施標示</li></ul><ul id="3ea90d98-b319-8006-a595-ce6fa1d37bca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多語言資訊</li></ul><p id="3ea90d98-b319-808d-b6a2-d220c397fade" class="" dir="auto">重點：</p><blockquote id="3ea90d98-b319-80f2-8436-faa7be55a6b4" class="" dir="auto">大量資訊、快速辨識、交通系統的現代感。</blockquote><h3 id="3ea90d98-b319-8099-b3dd-de58005290a9" class="" dir="auto">重要注意</h3><p id="3ea90d98-b319-8019-84dc-d6b0af1fecfe" class="" dir="auto">目前不能只憑高鐵照片，就百分之百確認照片中的字體「正式指定就是文鼎新粗黑」。</p><p id="3ea90d98-b319-8000-9f71-e30d8c143140" class="" dir="auto">因此作業中比較安全的說法是：</p><blockquote id="3ea90d98-b319-801c-9b08-f9bca8aa79d9" class="" dir="auto">「以文鼎新粗黑作為研究對象，分析其與高鐵導視文字風格的關係。」</blockquote><p id="3ea90d98-b319-807e-828e-d53d36d3c40c" class="" dir="auto">而不要直接寫：</p><blockquote id="3ea90d98-b319-80f7-a3dc-c3602e89f1cb" class="" dir="auto">「台灣高鐵官方指定使用文鼎新粗黑。」</blockquote><p id="3ea90d98-b319-80c5-89be-c8da3c7e9d95" class="" dir="auto">除非找到高鐵官方字體規範作為證據。</p><hr id="3ea90d98-b319-8012-aaad-fbbee9e2afa8" dir="auto"/><h2 id="3ea90d98-b319-8053-b1e9-c8545bec7298" class="" dir="auto">2. 桃園國際機場</h2><p id="3ea90d98-b319-80b7-b143-f314b2e606e6" class="" dir="auto">桃園國際機場的視覺識別規範中，可以找到文鼎新黑體系列的指定使用規範，包含不同字重，並涉及品牌、文宣與指標等資訊。</p><p id="3ea90d98-b319-8079-b75e-d43c085dd0e4" class="" dir="auto">這是一個很適合研究的案例，因為：</p><blockquote id="3ea90d98-b319-809a-9507-f418337c0062" class="" dir="auto">高鐵與機場都是大型交通場域。</blockquote><p id="3ea90d98-b319-8027-949c-de755c4fe2d8" class="" dir="auto">兩者都需要：</p><ul id="3ea90d98-b319-801a-8356-df63d2506519" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量資訊</li></ul><ul id="3ea90d98-b319-804b-be75-f073c7caac01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">遠距離閱讀</li></ul><ul id="3ea90d98-b319-804f-984f-c25f1a23b95c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多語言資訊</li></ul><ul id="3ea90d98-b319-800e-9ce8-e01195d86cb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一視覺系統</li></ul><ul id="3ea90d98-b319-803e-b73a-e7f46b00037a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">快速辨識</li></ul><p id="3ea90d98-b319-80c5-b804-d3e3b633f934" class="" dir="auto">因此可以比較：</p><blockquote id="3ea90d98-b319-8008-94db-ec2436077764" class="" dir="auto"><strong>同樣是交通環境，字體如何協助建立不同的品牌形象？</strong></blockquote><hr id="3ea90d98-b319-80d8-953c-f9fcfbe913ca" dir="auto"/><h1 id="3ea90d98-b319-80da-8998-dddec28ebb18" class="" dir="auto">十一、為什麼有些字體免費，有些要付費？</h1><p id="3ea90d98-b319-80d4-a1cf-e1f19317c4dd" class="" dir="auto">字體本身是一種設計成果。</p><p id="3ea90d98-b319-803f-ac98-d6bcff177cad" class="" dir="auto">字型公司需要投入：</p><blockquote id="3ea90d98-b319-8066-9603-da41bbe418bd" class="" dir="auto">字形設計<p id="3ea90d98-b319-801d-8ae2-f7bb2fe9e2d1" class="" dir="auto">↓</p><p id="3ea90d98-b319-80d2-aa96-e7bfd6cd651a" class="" dir="auto">字庫製作</p><p id="3ea90d98-b319-80ef-a3cd-e5752e1c2dd8" class="" dir="auto">↓</p><p id="3ea90d98-b319-806a-a61d-e69d80f372b0" class="" dir="auto">程式與字型技術</p><p id="3ea90d98-b319-801a-a4bf-e0627f04885d" class="" dir="auto">↓</p><p id="3ea90d98-b319-80e5-9113-d6b533272af8" class="" dir="auto">不同字重</p><p id="3ea90d98-b319-80f7-958d-f30251bc29d7" class="" dir="auto">↓</p><p id="3ea90d98-b319-8027-8f93-f28d48cb6e7a" class="" dir="auto">不同語言</p><p id="3ea90d98-b319-80fa-947c-c5966255bfc1" class="" dir="auto">↓</p><p id="3ea90d98-b319-80f6-95a9-ca35025dda7e" class="" dir="auto">測試與修正</p><p id="3ea90d98-b319-802b-b931-de9dfa46c20b" class="" dir="auto">↓</p><p id="3ea90d98-b319-80db-817a-fb460c6a186c" class="" dir="auto">更新與維護</p></blockquote><p id="3ea90d98-b319-80f0-8f0c-ca51016ac0e5" class="" dir="auto">因此字型公司可以透過「授權」取得收入。</p><hr id="3ea90d98-b319-80c1-851c-c6bedf5af57c" dir="auto"/><h1 id="3ea90d98-b319-802b-b479-f9299fa4a544" class="" dir="auto">十二、免費字體 ≠ 沒有版權</h1><p id="3ea90d98-b319-8051-ae4e-d77946b2a87f" class="" dir="auto">這是非常重要的觀念。</p><p id="3ea90d98-b319-8077-bb39-e444e308797e" class="" dir="auto">「免費」可能只代表：</p><blockquote id="3ea90d98-b319-80f3-ab84-d9e77201f0ca" class="" dir="auto">可以免費下載</blockquote><p id="3ea90d98-b319-80f9-8d51-f452e95da10d" class="" dir="auto">但不一定代表：</p><blockquote id="3ea90d98-b319-80aa-bc61-d96ec7111c37" class="" dir="auto">可以拿去做任何商業用途。</blockquote><p id="3ea90d98-b319-80a7-9647-df995c1ddc77" class="" dir="auto">不同字體可能採用不同授權方式。</p><p id="3ea90d98-b319-80e7-9848-fe01defe20f7" class="" dir="auto">例如：</p><h3 id="3ea90d98-b319-8083-b0c4-d83f279dbf56" class="" dir="auto">個人／學習用途</h3><p id="3ea90d98-b319-8001-bbcd-fc2882976da6" class="" dir="auto">可能允許：</p><ul id="3ea90d98-b319-809f-97b8-fe235eda071e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人文件</li></ul><ul id="3ea90d98-b319-805c-8283-ebfda82da6e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">課堂作業</li></ul><ul id="3ea90d98-b319-804f-b8fb-f947dab9243e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">個人學習作品</li></ul><p id="3ea90d98-b319-804e-a2ce-e97906ff17fe" class="" dir="auto">但仍然要看實際授權條款。</p><h3 id="3ea90d98-b319-80f8-844c-fb3cb5534ac1" class="" dir="auto">商業用途</h3><p id="3ea90d98-b319-807f-9637-fc53725776f1" class="" dir="auto">例如：</p><ul id="3ea90d98-b319-8075-94c4-fd55c65d0a79" class="bulleted-list" dir="auto"><li style="list-style-type:disc">公司品牌</li></ul><ul id="3ea90d98-b319-8077-a207-e0d15c56f09b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商業廣告</li></ul><ul id="3ea90d98-b319-8076-a7b4-f266170611fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商品包裝</li></ul><ul id="3ea90d98-b319-80d5-ad33-c022b11691a9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商標</li></ul><ul id="3ea90d98-b319-8004-905c-d80517bea1e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">招牌</li></ul><ul id="3ea90d98-b319-8096-be0d-dc79d3c49d20" class="bulleted-list" dir="auto"><li style="list-style-type:disc">企業網站</li></ul><ul id="3ea90d98-b319-8071-8d45-feac04c8c029" class="bulleted-list" dir="auto"><li style="list-style-type:disc">APP</li></ul><ul id="3ea90d98-b319-8048-aa51-f0a4b7c84c6e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">商業出版品</li></ul><p id="3ea90d98-b319-8081-a211-ea8372f86347" class="" dir="auto">通常需要確認額外授權。</p><p id="3ea90d98-b319-801b-a21a-cf5b4f69f9de" class="" dir="auto">文鼎目前的授權說明也明確把商用廣告、企業網站、產品包裝、企業名稱／標幟／商標等列為需要另行洽詢授權的情況。</p><h1 id="3ea90d98-b319-8097-9acb-fafaf98ab852" class="" dir="auto">十三、為什麼有些文鼎字體可以免費？</h1><p id="3ea90d98-b319-8097-bb91-c76cc8de7fc4" class="" dir="auto">文鼎也有「公眾授權字型（Public License Font）」。</p><p id="3ea90d98-b319-80b9-a7ef-c685203f85d9" class="" dir="auto">這代表：</p><blockquote id="3ea90d98-b319-8015-8406-fa93b90215b2" class="" dir="auto">某些特定字型由文鼎以特定授權條件開放給大眾使用。</blockquote><p id="3ea90d98-b319-8023-8cc0-f22f2feef898" class="" dir="auto">但這不代表：</p><blockquote id="3ea90d98-b319-8001-9e78-cf252836bfa0" class="" dir="auto">所有文鼎字體都是免費字體。</blockquote><p id="3ea90d98-b319-80df-b359-f5e0163630c5" class="" dir="auto">文鼎官方也特別提醒，網路上有人把文鼎商業字型免費提供下載，並不代表那些字型因此變成免費字型。</p><p id="3ea90d98-b319-806f-8358-fe01fc5b65c9" class="" dir="auto">所以要判斷一款字體能不能免費使用，應該看：</p><ol type="1" id="3ea90d98-b319-804a-9f12-f396527d666f" class="numbered-list" start="1" dir="auto"><li>字體來源</li></ol><ol type="1" id="3ea90d98-b319-80a2-b13f-f1a114d0105e" class="numbered-list" start="2" dir="auto"><li>字體名稱</li></ol><ol type="1" id="3ea90d98-b319-8056-a287-f081953f366b" class="numbered-list" start="3" dir="auto"><li>授權條款</li></ol><ol type="1" id="3ea90d98-b319-802c-abfb-eb65dd12a012" class="numbered-list" start="4" dir="auto"><li>使用者身分</li></ol><ol type="1" id="3ea90d98-b319-80a9-be48-f5254c861494" class="numbered-list" start="5" dir="auto"><li>使用目的</li></ol><ol type="1" id="3ea90d98-b319-80b6-afd1-e57368e82c6d" class="numbered-list" start="6" dir="auto"><li>是否商業用途</li></ol><ol type="1" id="3ea90d98-b319-80b1-aaae-ee5f0aa946c9" class="numbered-list" start="7" dir="auto"><li>是否需要嵌入、修改或再散布</li></ol><hr id="3ea90d98-b319-8093-a2a4-c591d6ae5276" dir="auto"/><h1 id="3ea90d98-b319-809b-b143-e8c6fc66503c" class="" dir="auto">十四、字體授權可以怎麼理解？</h1><p id="3ea90d98-b319-80b5-865a-dbbfd8673104" class="" dir="auto">可以用一個簡單的概念理解：</p><blockquote id="3ea90d98-b319-80ba-b57c-dda9d8f546f1" class="" dir="auto"><strong>買的不是「這幾個字」，而是「在特定條件下使用這套字體的權利」。</strong></blockquote><p id="3ea90d98-b319-80a9-be16-da26b18c4840" class="" dir="auto">例如：</p><h3 id="3ea90d98-b319-80f3-87e5-d0201f9b0cb2" class="" dir="auto">課堂作業</h3><p id="3ea90d98-b319-8080-bf74-d05f6b7dcb1c" class="" dir="auto">可能屬於：</p><blockquote id="3ea90d98-b319-8067-8b7e-c3b404ddc7e8" class="" dir="auto">個人／教育用途</blockquote><p id="3ea90d98-b319-804a-8e83-c80f798dc075" class="" dir="auto">但仍然要依照取得字體的授權條款判斷。</p><h3 id="3ea90d98-b319-809c-ad4f-cd2f00690eac" class="" dir="auto">公司廣告</h3><p id="3ea90d98-b319-80a6-b016-c36505b3fb00" class="" dir="auto">屬於：</p><blockquote id="3ea90d98-b319-8057-94af-da0d06249eb0" class="" dir="auto">商業使用</blockquote><p id="3ea90d98-b319-8028-9ab1-de0d5dabba2d" class="" dir="auto">可能需要另外取得授權。</p><h3 id="3ea90d98-b319-80a8-b883-d7357105b1a6" class="" dir="auto">公司 Logo</h3><p id="3ea90d98-b319-80bb-860a-ffafeef25751" class="" dir="auto">可能涉及：</p><blockquote id="3ea90d98-b319-8068-b5ef-eaa9f72fd7cf" class="" dir="auto">商業識別／商標</blockquote><p id="3ea90d98-b319-80f2-9a02-fc38f9b20350" class="" dir="auto">授權要求可能又不同。</p><h3 id="3ea90d98-b319-80a1-b790-ee7b606dd64c" class="" dir="auto">高鐵的整套導視系統</h3><p id="3ea90d98-b319-808d-8cd4-eb2db340a476" class="" dir="auto">屬於大型企業的：</p><blockquote id="3ea90d98-b319-80a4-b82f-ccd6eedddc46" class="" dir="auto">品牌識別＋公共導視＋大量實體應用</blockquote><p id="3ea90d98-b319-808b-9eb2-c9b5f44ad4dd" class="" dir="auto">因此不能直接拿一般個人使用的字體授權來推論企業可以使用。</p><hr id="3ea90d98-b319-8038-82f3-e2c4f54efd4c" dir="auto"/><h1 id="3ea90d98-b319-80cf-9726-c1f4b80e86e8" class="" dir="auto">十五、文鼎新黑體 vs 思源黑體：名稱為什麼不同？</h1><h2 id="3ea90d98-b319-8018-b002-d388541b5447" class="" dir="auto">文鼎</h2><p id="3ea90d98-b319-80ea-9686-d5eb03c31b9f" class="" dir="auto">「文鼎」是字型品牌名稱。</p><p id="3ea90d98-b319-80fe-ade7-f61700c4ef58" class="" dir="auto">例如：</p><blockquote id="3ea90d98-b319-8026-89e9-df1a09f1938e" class="" dir="auto">文鼎新黑體<p id="3ea90d98-b319-8000-9f88-ec2c25d60018" class="" dir="auto">文鼎新粗黑</p></blockquote><p id="3ea90d98-b319-8053-b9c6-f455b8bb7f73" class="" dir="auto">其中「文鼎」指向字型品牌／來源。</p><hr id="3ea90d98-b319-800b-990f-d1def8020745" dir="auto"/><h2 id="3ea90d98-b319-8044-be72-e78bdccfee60" class="" dir="auto">思源</h2><p id="3ea90d98-b319-8046-b922-ca747dc6182d" class="" dir="auto">「思源」則不是公司名稱。</p><p id="3ea90d98-b319-805a-9cbf-d1c6cbda2373" class="" dir="auto">「思源黑體」對應英文：</p><blockquote id="3ea90d98-b319-80e4-9697-f12daeac91e7" class="" dir="auto"><strong>Source Han Sans</strong></blockquote><p id="3ea90d98-b319-8024-8922-c788c428cb59" class="" dir="auto">「思源」與「飲水思源」的中文文化語意相呼應，而 Source 也有「來源、源頭」的意思。</p><p id="3ea90d98-b319-8005-b512-fda77cdbbce4" class="" dir="auto">同一套字體在 Google 的命名系統中則與：</p><blockquote id="3ea90d98-b319-8015-ab2d-d3f13153dae9" class="" dir="auto"><strong>Noto Sans CJK</strong></blockquote><p id="3ea90d98-b319-8096-9bc4-de9a2108e140" class="" dir="auto">相關。</p><p id="3ea90d98-b319-80f9-a8fc-f12c62a65716" class="" dir="auto">所以：</p><blockquote id="3ea90d98-b319-8052-babe-d516e1038729" class="" dir="auto">Source Han Sans → Adobe 的命名<p id="3ea90d98-b319-8059-bb9d-e340d27fb45f" class="" dir="auto">Noto Sans CJK → Google 的命名</p><p id="3ea90d98-b319-80f8-9add-e83c60366d45" class="" dir="auto">思源黑體 → 中文常用名稱</p></blockquote><hr id="3ea90d98-b319-80ac-a6c3-f67668801083" dir="auto"/><h1 id="3ea90d98-b319-808a-8284-cfdef981a701" class="" dir="auto">十六、文鼎新粗黑的名稱怎麼拆？</h1><p id="3ea90d98-b319-8027-9c8f-e6d87e06e584" class="" dir="auto">可以這樣理解：</p><blockquote id="3ea90d98-b319-800f-86da-f597a721465b" class="" dir="auto"><strong>文鼎｜新黑｜粗</strong></blockquote><h3 id="3ea90d98-b319-8031-937b-c5351898dec2" class="" dir="auto">文鼎</h3><p id="3ea90d98-b319-8033-accb-c9368e593679" class="" dir="auto">字型品牌／來源</p><h3 id="3ea90d98-b319-80cf-b16c-fddc43c96641" class="" dir="auto">新黑</h3><p id="3ea90d98-b319-8003-b71e-f623b26234d3" class="" dir="auto">字體家族／風格</p><h3 id="3ea90d98-b319-8014-af18-fde141ebb283" class="" dir="auto">粗</h3><p id="3ea90d98-b319-80cb-9e81-fe09a27b803c" class="" dir="auto">字重</p><p id="3ea90d98-b319-8016-9306-d8eb3868bb17" class="" dir="auto">因此「粗」不是說：</p><blockquote id="3ea90d98-b319-80bd-a79c-f0cf880d526f" class="" dir="auto">黑體才叫粗體。</blockquote><p id="3ea90d98-b319-8063-a21a-dad31ac37812" class="" dir="auto">而是：</p><blockquote id="3ea90d98-b319-8068-8849-c815dfb4e9fe" class="" dir="auto"><strong>同一個字體家族可以有不同粗細。</strong></blockquote><p id="3ea90d98-b319-800e-a2d5-cdf649538840" class="" dir="auto">例如：</p><ul id="3ea90d98-b319-8086-8926-f8a34243461d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">細</li></ul><ul id="3ea90d98-b319-8067-8284-e9132b919bdd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中</li></ul><ul id="3ea90d98-b319-80f4-a1e0-fabad4e28af3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粗</li></ul><p id="3ea90d98-b319-8008-97c9-fb2a422e8a8a" class="" dir="auto">或其他更完整的字重分類。</p><hr id="3ea90d98-b319-8085-b02e-f86c83e90047" dir="auto"/><h1 id="3ea90d98-b319-8094-8794-db4ad28330db" class="" dir="auto">十七、如果要自己設計一套字體</h1><p id="3ea90d98-b319-80fd-b329-e6c0de0be6ae" class="" dir="auto">文鼎新黑體也可以變成自己的字體設計研究起點。</p><p id="3ea90d98-b319-80e3-8f5f-c750bf5510b5" class="" dir="auto">可以從：</p><blockquote id="3ea90d98-b319-803e-ba6e-d9b56bf75047" class="" dir="auto"><strong>觀察 → 拆解 → 建立規則 → 設計 → 測試</strong></blockquote><p id="3ea90d98-b319-806a-aeec-e0bfd0a5b59a" class="" dir="auto">開始。</p><hr id="3ea90d98-b319-8007-8e63-e3600a500946" dir="auto"/><h2 id="3ea90d98-b319-800b-b984-f3d33057d067" class="" dir="auto">第一步：觀察</h2><p id="3ea90d98-b319-80a0-9edd-e53a37c89e98" class="" dir="auto">研究文鼎新黑體的：</p><ul id="3ea90d98-b319-80e9-bf21-d164dc6c0bba" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫粗細</li></ul><ul id="3ea90d98-b319-80ed-97c9-cd75491bacda" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字寬</li></ul><ul id="3ea90d98-b319-807f-a036-ff616afc28d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字高</li></ul><ul id="3ea90d98-b319-80f9-a567-ff4c35353dda" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字腔</li></ul><ul id="3ea90d98-b319-804b-b838-fbcf2e491667" class="bulleted-list" dir="auto"><li style="list-style-type:disc">轉角</li></ul><ul id="3ea90d98-b319-80a2-9a6c-e40b06e7623d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫收尾</li></ul><ul id="3ea90d98-b319-80f6-af8e-d5fab32f306c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字距</li></ul><ul id="3ea90d98-b319-8070-9aaf-fcc93f0e6873" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體黑度</li></ul><hr id="3ea90d98-b319-80cf-9194-de4cfd9b44cf" dir="auto"/><h2 id="3ea90d98-b319-8000-9efa-fd487f0b9782" class="" dir="auto">第二步：先做少量中文字</h2><p id="3ea90d98-b319-8038-9ebe-ec1440c4fa0f" class="" dir="auto">不要一開始就做完整中文字庫。</p><p id="3ea90d98-b319-800f-b3e4-d1206ef9b424" class="" dir="auto">可以先做：</p><blockquote id="3ea90d98-b319-8011-8963-ea4e4225e615" class="" dir="auto">永<p id="3ea90d98-b319-80a3-a128-f7137f474da3" class="" dir="auto">高</p><p id="3ea90d98-b319-80e9-828f-f5a53342315a" class="" dir="auto">鐵</p><p id="3ea90d98-b319-8009-8f27-d872064025ac" class="" dir="auto">台</p><p id="3ea90d98-b319-8071-986b-c16e23797abc" class="" dir="auto">灣</p><p id="3ea90d98-b319-80d9-8ba5-e0072c3f1e2d" class="" dir="auto">政</p><p id="3ea90d98-b319-805d-9add-c0e19781461b" class="" dir="auto">大</p><p id="3ea90d98-b319-8016-8e2f-e891c800f457" class="" dir="auto">傳</p><p id="3ea90d98-b319-8078-8e64-c8ac6007a644" class="" dir="auto">播</p><p id="3ea90d98-b319-8096-a2cf-f55b20412563" class="" dir="auto">廣</p><p id="3ea90d98-b319-8007-b358-c34f703b3e57" class="" dir="auto">告</p></blockquote><p id="3ea90d98-b319-8039-92ff-c0f9c561e99e" class="" dir="auto">甚至先從自己的名字開始：</p><blockquote id="3ea90d98-b319-80dd-8c8c-f1f1aa7be65a" class="" dir="auto">王雨歆</blockquote><hr id="3ea90d98-b319-800e-9e1f-e083e0cabd89" dir="auto"/><h2 id="3ea90d98-b319-80f0-b337-f4f5671c72d4" class="" dir="auto">第三步：建立設計規則</h2><p id="3ea90d98-b319-8036-b251-d4819fde4186" class="" dir="auto">例如：</p><ul id="3ea90d98-b319-80eb-b367-f89f880d4f03" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫固定粗細</li></ul><ul id="3ea90d98-b319-8095-a8be-ca39499ec6f3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">轉角統一使用圓角</li></ul><ul id="3ea90d98-b319-8009-8e59-cc0011042b3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字面比例固定</li></ul><ul id="3ea90d98-b319-8093-a649-d46e97fe42ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字腔保持一定大小</li></ul><ul id="3ea90d98-b319-801a-afe1-e649f8f62ff2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">橫、豎、撇、捺建立統一規則</li></ul><p id="3ea90d98-b319-8005-a12e-e27557879ccd" class="" dir="auto">這時候才開始真正形成：</p><blockquote id="3ea90d98-b319-8055-9d9d-e7decb8ed797" class="" dir="auto"><strong>「一套字體」</strong></blockquote><p id="3ea90d98-b319-80be-b503-c78754ba56dd" class="" dir="auto">而不是一堆獨立的中文字。</p><hr id="3ea90d98-b319-8040-9754-eb5ef89d5eab" dir="auto"/><h2 id="3ea90d98-b319-8071-bc9b-cd4e748fb18a" class="" dir="auto">第四步：製作工具</h2><p id="3ea90d98-b319-8050-b17c-c8ca7098b3e0" class="" dir="auto">可以使用：</p><h3 id="3ea90d98-b319-8091-8ab3-d3d9bbfb4048" class="" dir="auto">硬體</h3><ul id="3ea90d98-b319-806a-8928-dfdd41ffe9e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">iPad</li></ul><ul id="3ea90d98-b319-809a-b8a6-e7fd815b0813" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Apple Pencil</li></ul><ul id="3ea90d98-b319-805d-8f97-e276821f55b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">電腦</li></ul><ul id="3ea90d98-b319-80bb-b518-d21615a609cb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">滑鼠／鍵盤</li></ul><h3 id="3ea90d98-b319-8057-9656-ea4f8c524481" class="" dir="auto">軟體</h3><p id="3ea90d98-b319-80ba-8125-cbd8f034ebde" class="" dir="auto">草稿：</p><blockquote id="3ea90d98-b319-80a7-9af2-f07b9dee0468" class="" dir="auto">Procreate / Adobe Fresco</blockquote><p id="3ea90d98-b319-809c-b2c9-fc95c37677fe" class="" dir="auto">向量：</p><blockquote id="3ea90d98-b319-805f-a2c3-ccc81339961f" class="" dir="auto">Adobe Illustrator</blockquote><p id="3ea90d98-b319-8035-ba98-d9b0977e865c" class="" dir="auto">字型製作：</p><blockquote id="3ea90d98-b319-803e-a9d2-d2d99a40f9dc" class="" dir="auto">Glyphs<p id="3ea90d98-b319-807b-a192-f3fa4e5497ef" class="" dir="auto">FontLab</p><p id="3ea90d98-b319-807d-bc24-dc84f6b03aec" class="" dir="auto">FontForge</p></blockquote><p id="3ea90d98-b319-80f7-b30a-cea2a6f72e33" class="" dir="auto">其中 FontForge 是可以用來入門的免費、開源字型製作工具。</p><hr id="3ea90d98-b319-808f-8317-ec2a8323135e" dir="auto"/><h1 id="3ea90d98-b319-808b-8d72-e93bfa11f46f" class="" dir="auto">十八、最適合這次作業的研究方向</h1><p id="3ea90d98-b319-8018-86d7-c5ec4aa52561" class="" dir="auto">如果把目前所有討論整合起來，我認為可以把你的研究主題整理成：</p><blockquote id="3ea90d98-b319-80b1-83fc-f90548d17474" class="" dir="auto"><strong>「文鼎新黑體的字形特徵與交通導視應用——以台灣高鐵為例」</strong></blockquote><p id="3ea90d98-b319-80b2-bb0f-e2dddfa86aa9" class="" dir="auto">研究架構可以是：</p><h3 id="3ea90d98-b319-8060-8874-d29c73fa7d74" class="" dir="auto">01｜黑體是什麼？</h3><p id="3ea90d98-b319-80e6-be96-dd5f37cd4470" class="" dir="auto">介紹：</p><ul id="3ea90d98-b319-804a-aade-c6de2dd61df7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黑體</li></ul><ul id="3ea90d98-b319-80d2-b256-cc820771a799" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明體／宋體</li></ul><ul id="3ea90d98-b319-808e-aa58-fedba12e402b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓體</li></ul><ul id="3ea90d98-b319-80bd-a9ce-cc3d664fe8e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sans-serif</li></ul><hr id="3ea90d98-b319-8081-ab43-fd71ede6bf1c" dir="auto"/><h3 id="3ea90d98-b319-80e0-87ad-ef35630d9db6" class="" dir="auto">02｜文鼎新黑體是什麼？</h3><p id="3ea90d98-b319-80a9-b9df-ebc3d657b45b" class="" dir="auto">介紹：</p><ul id="3ea90d98-b319-806b-91d1-d07b5d5f5d5a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文鼎品牌</li></ul><ul id="3ea90d98-b319-80b5-abbe-d4a3144140d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">新黑體家族</li></ul><ul id="3ea90d98-b319-80f2-9575-ce22b3e0543e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粗黑的字重</li></ul><ul id="3ea90d98-b319-80ee-b498-c409bf115235" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字腔</li></ul><ul id="3ea90d98-b319-807a-9a4d-efde78a6107d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字面</li></ul><ul id="3ea90d98-b319-802e-bd39-e6e5842ea36a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">筆畫</li></ul><ul id="3ea90d98-b319-8018-8b06-da9a1265ea29" class="bulleted-list" dir="auto"><li style="list-style-type:disc">轉角</li></ul><hr id="3ea90d98-b319-80f1-b99a-d8f7ca2013cf" dir="auto"/><h3 id="3ea90d98-b319-80a1-9769-d1b7fa18c01c" class="" dir="auto">03｜與其他黑體比較</h3><p id="3ea90d98-b319-8006-9dc4-c4132db6704f" class="" dir="auto">比較：</p><ul id="3ea90d98-b319-8033-ac4b-ccf372ea123d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文鼎新粗黑</li></ul><ul id="3ea90d98-b319-80e3-b5fa-cc1d6ec6db4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">思源黑體</li></ul><ul id="3ea90d98-b319-80d5-b337-c9837e467266" class="bulleted-list" dir="auto"><li style="list-style-type:disc">微軟正黑體</li></ul><p id="3ea90d98-b319-80ea-bd76-e8d2d3ae0c90" class="" dir="auto">觀察：</p><blockquote id="3ea90d98-b319-80f2-b62d-e5cb55d32325" class="" dir="auto">筆畫、字腔、比例、字重、轉角、字距、視覺個性</blockquote><hr id="3ea90d98-b319-804f-99f3-e811483c80e6" dir="auto"/><h3 id="3ea90d98-b319-80d0-9149-d5ec22816383" class="" dir="auto">04｜交通環境中的應用</h3><p id="3ea90d98-b319-809e-970f-f2fd894a8980" class="" dir="auto">研究：</p><ul id="3ea90d98-b319-80f1-bb91-d2eb378238e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">高鐵</li></ul><ul id="3ea90d98-b319-802d-ad03-fca9a2f98735" class="bulleted-list" dir="auto"><li style="list-style-type:disc">桃園機場</li></ul><ul id="3ea90d98-b319-809c-95c2-f15007e801b7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">其他公共資訊系統</li></ul><p id="3ea90d98-b319-80f1-9b3e-e1ffa046aa22" class="" dir="auto">觀察：</p><blockquote id="3ea90d98-b319-80be-bf1f-c8fa18fa38e8" class="" dir="auto">為什麼交通環境需要這種文字？</blockquote><hr id="3ea90d98-b319-80d7-b4e2-f40bac2449e9" dir="auto"/><h3 id="3ea90d98-b319-803b-9c8a-e1473b06af66" class="" dir="auto">05｜如果換字體會怎麼樣？</h3><p id="3ea90d98-b319-8027-a1ae-c5601c991f58" class="" dir="auto">比較：</p><blockquote id="3ea90d98-b319-80ea-a1d3-fe29a0f2cb89" class="" dir="auto">黑體 → 現代、理性、直接<p id="3ea90d98-b319-80c4-97fa-c9cc82f56fee" class="" dir="auto">明體 → 傳統、人文、正式</p><p id="3ea90d98-b319-80b9-8878-f28e84736319" class="" dir="auto">圓體 → 親切、柔和、活潑</p></blockquote><hr id="3ea90d98-b319-808c-9784-eb016ef3831b" dir="auto"/><h3 id="3ea90d98-b319-8095-8c0d-d409d79dec53" class="" dir="auto">06｜字體授權</h3><p id="3ea90d98-b319-80c2-9190-cf44a46c51f4" class="" dir="auto">最後補充：</p><blockquote id="3ea90d98-b319-806a-b06d-c3d893736978" class="" dir="auto">字體不只是視覺設計工具，也是一種具有智慧財產權與授權條件的設計資產。</blockquote><hr id="3ea90d98-b319-8075-8bc3-e7d579e46ee4" dir="auto"/><h1 id="3ea90d98-b319-8073-b9c6-d27462442094" class="" dir="auto">十九、目前最需要注意的兩個地方</h1><h2 id="3ea90d98-b319-8078-8fe3-dc8a647627c6" class="" dir="auto">⚠️ 1. 不要直接把「高鐵＝文鼎新粗黑」當成已證實</h2><p id="3ea90d98-b319-8012-a98e-cabcbd1442bf" class="" dir="auto">你目前提供的高鐵照片可以支持我們分析：</p><blockquote id="3ea90d98-b319-80c0-8556-e79b3cdada94" class="" dir="auto"><strong>高鐵導視文字呈現出現代黑體／無襯線的視覺特徵。</strong></blockquote><p id="3ea90d98-b319-8058-bffc-d4d71abf794a" class="" dir="auto">但單靠照片不能百分之百確認實際字型名稱。</p><p id="3ea90d98-b319-804c-81c1-f2cdc4a61a26" class="" dir="auto">因此正式報告最好使用：</p><blockquote id="3ea90d98-b319-806c-8ee6-f37142eafe22" class="" dir="auto">「以文鼎新粗黑作為研究對象，並與高鐵導視文字進行字形特徵比較。」</blockquote><p id="3ea90d98-b319-8041-9ef2-f8cefc528786" class="" dir="auto">而不是：</p><blockquote id="3ea90d98-b319-808d-b8c6-eaeb719796ca" class="" dir="auto">「高鐵官方指定使用文鼎新粗黑。」</blockquote><hr id="3ea90d98-b319-80e4-9a7f-f4dacda41143" dir="auto"/><h2 id="3ea90d98-b319-8014-96ab-fbce2f145aad" class="" dir="auto">⚠️ 2. 不要把「免費」理解成「沒有版權」</h2><p id="3ea90d98-b319-8024-8527-c407fba1083a" class="" dir="auto">文鼎官方明確表示，文鼎字型產品涉及智慧財產權；只有特定公眾授權字型依其授權條件開放使用。</p><p id="3ea90d98-b319-806c-aa8c-dfd4d6dfeac5" class="" dir="auto">因此：</p><blockquote id="3ea90d98-b319-8099-912e-e79de21a6d58" class="" dir="auto">免費 ≠ 沒有版權<p id="3ea90d98-b319-807e-8dc0-ddad60703472" class="" dir="auto">免費下載 ≠ 可以商用</p><p id="3ea90d98-b319-8019-9db9-f51a7bcd2f10" class="" dir="auto">可以個人使用 ≠ 可以拿來做企業 Logo</p><p id="3ea90d98-b319-804e-bfdb-f7806c74ffe2" class="" dir="auto">可以做作業 ≠ 可以拿去販售</p></blockquote><p id="3ea90d98-b319-805e-ac19-d19175667dc3" class="" dir="auto">實際使用時仍然要查看該字型的最新授權條款。</p><hr id="3ea90d98-b319-80a6-ab33-ea19faf2546a" dir="auto"/><h1 id="3ea90d98-b319-800a-bcab-c49af433605e" class="" dir="auto">二十、一句話總結</h1><p id="3ea90d98-b319-8023-a544-ea73250bb0db" class="" dir="auto">如果要用一句話總結「文鼎新黑體」：</p><blockquote id="3ea90d98-b319-8080-b573-cad0cea6bf3d" class="" dir="auto"><strong>文鼎新黑體是一套以現代黑體為基礎、具有飽滿字面與較柔和造型特徵的中文字體家族；「文鼎」是字型品牌，「新黑」是字體風格，而「粗」則代表字重。它可以應用於導視、標題、廣告、網頁等多種資訊設計情境，但實際商業使用仍需依照字型授權條款判斷。</strong></blockquote><p id="3ea90d98-b319-8015-93fa-c16902bb94de" class="" dir="auto">
+</p><p id="3ea90d98-b319-8089-bf92-f7dd431e1d5b" class="" dir="auto">圖卡🖼️：</p><figure id="3ea90d98-b319-80e0-8dcf-fb34768cb2ef" class="image" data-notion-image="3DB4DE3C-C597-4383-B27F-42A2EEE395DC.png" dir="ltr"><a href="3DB4DE3C-C597-4383-B27F-42A2EEE395DC.png"><img style="width:600px" src="3DB4DE3C-C597-4383-B27F-42A2EEE395DC.png"/></a></figure><p id="3ea90d98-b319-8046-8cc9-d476dafed926" class="" dir="auto">—————————</p><h1 id="3ea90d98-b319-80fc-8e24-c502ff0d6208" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">心得</mark></h1><p id="3ea90d98-b319-80be-b8fb-df1aa1be0ed1" class="" dir="auto">我覺得這次和 AI 討論高鐵配色設計和文鼎新黑體的過程中，我最大的心得是，AI 找資料與整理資訊的速度非常快，能比自己單純查找、閱讀資料花更少的時間，快速得到較完整的內容，讓我能更有效率地了解字體的設計理念與應用。除此之外，我也發現 AI 不只是提供資料的工具，更可以透過不斷提問，幫助我從原本的問題延伸出新的思考方向，例如比較不同字體的特色，以及思考字體選擇如何影響品牌形象。這讓我發現，AI 可以成為設計學習中的輔助工具，但最後仍需要自己判斷資料是否正確，並形成自己的想法。</p><p id="3ea90d98-b319-806f-b7db-f4a131428f16" class="" dir="auto">—————————</p><h1 id="3ea90d98-b319-8032-916a-d396c3aab9f8" class="" dir="auto"><mark class="highlight-orange" data-notion-highlight="orange">設計作品</mark></h1><ol type="1" id="3ea90d98-b319-804b-88e8-cdf49ab73ece" class="numbered-list" start="1" dir="auto"><li>台灣高鐵風格字體設計：</li></ol><figure id="3ea90d98-b319-8048-a931-c5e2180be17d" class="image" data-notion-image="44A9C760-5104-4522-8215-49507FD4C03C.png" dir="ltr"><a href="44A9C760-5104-4522-8215-49507FD4C03C.png"><img style="width:600px" src="44A9C760-5104-4522-8215-49507FD4C03C.png"/></a></figure><ol type="1" id="3ea90d98-b319-807c-8de9-ed39ada18663" class="numbered-list" start="2" dir="auto"><li>清心福全風格字體設計：</li></ol><figure id="3ea90d98-b319-80ef-abf5-e3e85012ff3e" class="image" data-notion-image="D7B0CCED-13AB-4761-8CFF-D660CC88EF64.png" dir="ltr"><a href="D7B0CCED-13AB-4761-8CFF-D660CC88EF64.png"><img style="width:600px" src="D7B0CCED-13AB-4761-8CFF-D660CC88EF64.png"/></a></figure><ol type="1" id="3ea90d98-b319-8057-83fc-fc0c9af4da88" class="numbered-list" start="3" dir="auto"><li>2026超政新生定位營風格字體設計：</li></ol><figure id="3ea90d98-b319-80dc-ad74-d4f5d5673042" class="image" data-notion-image="CB8D4ECD-8514-4BDE-A46F-A8486EBD894F.png" dir="ltr"><a href="CB8D4ECD-8514-4BDE-A46F-A8486EBD894F.png"><img style="width:600px" src="CB8D4ECD-8514-4BDE-A46F-A8486EBD894F.png"/></a></figure><p id="3ea90d98-b319-80f2-bf4f-c80000c08017" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
